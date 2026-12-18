@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta name="description" content="Тренажёр по русскому языку уровня В1. 500 заданий, тренировка и экзамен с таймером.">
+  <title>Русский язык · В1 — Тренажёр</title>
+  <style>:root {
+  color-scheme: light;
+  --page: #f3f2ee;
+  --surface: #fff;
+  --inset: #f6f5f2;
+  --text: #242433;
+  --muted: #605e6e;
+  --border: #dddce5;
+  --accent: #5339ae;
+  --accent-hover: #432b93;
+  --accent-soft: #eee8ff;
+  --focus: #674ede;
+  --good: #176744;
+  --good-bg: #e9f8ef;
+  --bad: #9d2d42;
+  --bad-bg: #fff0f2;
+  --ring: #d8caff;
+  --shadow: 0 8px 25px #27213c0b;
+  --gutter: clamp(1rem, 4vw, 2.25rem);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #181824;
+  --surface: #232334;
+  --inset: #2c2b41;
+  --text: #f1eff9;
+  --muted: #c1bed4;
+  --border: #3f3e53;
+  --accent: #c4b5ff;
+  --accent-hover: #ded4ff;
+  --accent-soft: #362852;
+  --focus: #c9baff;
+  --good: #a4ecc3;
+  --good-bg: #203a30;
+  --bad: #ffb6c1;
+  --bad-bg: #472734;
+  --shadow: 0 8px 25px #07061630;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:disabled, button[aria-disabled="true"] { cursor: default; }
+button:disabled { opacity: .48; }
+button:focus-visible, input:focus-visible, summary:focus-visible, h1:focus-visible, #feedback:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.17; }
+h1, h2, h3, p, button { overflow-wrap: anywhere; }
+::selection { background: var(--ring); color: #231845; }
+
+.topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+.topbar-inner {
+  width: min(100%, 76rem);
+  min-height: 4.5rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.topbar-actions { display: flex; gap: .5rem; align-items: center; }
+.brand {
+  display: inline-flex;
+  gap: .7rem;
+  align-items: center;
+  text-align: left;
+  padding: .25rem 0;
+  min-height: 3rem;
+  background: none;
+  border: 0;
+  font-weight: 780;
+  line-height: 1.25;
+}
+.brand small { display: block; font-size: .77rem; font-weight: 550; color: var(--muted); }
+.brand-mark {
+  flex: 0 0 2.5rem;
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  align-items: baseline;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .8rem;
+  background: #312052;
+  color: #fff;
+  font-weight: 850;
+  font-size: 1.15rem;
+  letter-spacing: -.04em;
+}
+.brand-mark span { color: #d3beff; font-size: .82em; }
+.button, .icon-button, .text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .6rem .9rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 710;
+  text-align: center;
+  transition: background-color .16s, border-color .16s, transform .16s;
+}
+.button:not(:disabled):active, .icon-button:not(:disabled):active { transform: translateY(1px); }
+.button.subtle, .text-button { background: transparent; color: var(--muted); }
+.button.subtle:hover, .text-button:hover { background: var(--inset); color: var(--text); }
+.button.secondary, .icon-button, .filter, .hint-button {
+  border-color: var(--border);
+  background: var(--surface);
+}
+.button.secondary:hover, .icon-button:hover, .filter:hover, .hint-button:hover { background: var(--inset); }
+.button.primary {
+  color: #fff;
+  background: #5339ae;
+  border-color: transparent;
+}
+.button.primary:not(:disabled):hover { background: #432b93; }
+:root[data-theme="dark"] .button.primary { color: #22163e; background: #c4b5ff; }
+:root[data-theme="dark"] .button.primary:not(:disabled):hover { background: #ded4ff; }
+.icon-button { width: 2.75rem; flex: 0 0 auto; padding: 0; font-size: 1.3rem; }
+.text-button { padding-inline: .5rem; }
+button[aria-pressed="true"].filter, .top-bank[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.shell { width: min(100%, 76rem); margin-inline: auto; padding: 1.5rem var(--gutter) 2.5rem; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.55rem;
+  background: linear-gradient(115deg, #24173f, #39235f 67%, #4a2f80);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.hero-content { padding: clamp(1.65rem, 5vw, 3.6rem); width: min(100%, 41rem); }
+.eyebrow {
+  font-size: .84rem;
+  font-weight: 750;
+  color: var(--accent);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.hero .eyebrow { color: #dccbff; }
+.hero h1 {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(2.65rem, 6.2vw, 5.15rem);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -.055em;
+  margin: .45rem 0 .9rem;
+}
+.hero p:not(.eyebrow) { color: #eee5ff; max-width: 29rem; font-size: clamp(1rem, 1.7vw, 1.12rem); }
+.hero-actions { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.hero-actions > span { color: #e6d8ff; font-size: .9rem; }
+.button.hero-primary { background: #e8dbff; color: #2e194f; min-height: 2.9rem; padding-inline: 1.05rem; }
+.button.hero-primary:hover { background: #fff; }
+
+.hero-type {
+  position: absolute;
+  z-index: -1;
+  inset: 0 1.5rem 0 auto;
+  width: min(35%, 23.5rem);
+  pointer-events: none;
+  transform: rotate(-9deg);
+}
+.hero-type span, .hero-type b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 57%;
+  aspect-ratio: 1;
+  border-radius: 19%;
+  border: 1px solid #fff5;
+  font: 500 clamp(4rem, 10vw, 8.8rem)/1 "Georgia", serif;
+  box-shadow: 0 1rem 2rem #10092543;
+  text-shadow: 0 1px 6px #30185623;
+}
+.hero-type span { top: 14%; left: 13%; color: #3b255f; background: #d9c4fd; transform: rotate(-7deg); }
+.hero-type b { right: 8%; bottom: 11%; color: #f5edff; background: #704caf; transform: rotate(14deg); }
+.hero-type i {
+  position: absolute;
+  inset: 1% -8%;
+  border: 1px solid #e7d2ff66;
+  border-radius: 50%;
+  transform: rotate(31deg);
+}
+
+.panel { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow); }
+.overview { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 1rem; }
+.mode-panel, .progress-panel { padding: clamp(1rem, 2.5vw, 1.4rem); }
+.overview h2 { font-size: 1.02rem; margin-bottom: .75rem; }
+.mode-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.mode-button {
+  border: 1px solid var(--border);
+  background: var(--inset);
+  border-radius: .7rem;
+  padding: .6rem .7rem;
+  text-align: left;
+  line-height: 1.23;
+}
+.mode-button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.mode-button strong, .mode-button small { display: block; }
+.mode-button small { color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+.progress-panel p { color: var(--muted); margin-bottom: .55rem; }
+.progress-panel p strong { color: var(--text); font-size: 1.4rem; font-weight: 800; }
+
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: .55rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  color: var(--accent);
+  background: var(--inset);
+}
+progress::-webkit-progress-bar { background: var(--inset); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; transition: width .24s ease; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+
+.dashboard-section { margin-top: clamp(1.65rem, 3.3vw, 2.65rem); }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: .8rem; }
+.section-heading h2 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); letter-spacing: -.035em; }
+.section-heading p, .muted { color: var(--muted); }
+.section-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .76rem; }
+.section-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 8.15rem;
+  gap: .55rem;
+  text-align: left;
+  padding: 1rem;
+  transition: transform .17s, border-color .17s, box-shadow .17s;
+}
+.section-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 20px #5839a01a; }
+.section-card-top, .section-card-foot { display: flex; align-items: center; justify-content: space-between; gap: .4rem; font-size: .81rem; color: var(--muted); }
+.section-card-top > span:first-child { color: var(--accent); font-weight: 750; }
+.section-card > strong { font-size: 1.08rem; line-height: 1.26; letter-spacing: -.015em; }
+.section-card-foot { margin-top: auto; }
+.section-card-foot > span { font-size: 1.2rem; line-height: 1; color: var(--accent); }
+.tool-card { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; text-align: left; }
+.tool-card:not(:disabled):hover { border-color: var(--accent); }
+.tool-card strong, .tool-card small { display: block; }
+.tool-card small { font-size: .85rem; color: var(--muted); }
+.symbol { display: grid; place-items: center; flex: 0 0 2.4rem; height: 2.4rem; border-radius: .75rem; background: var(--accent-soft); color: var(--accent); font-size: 1.3rem; font-weight: 700; }
+.dashboard-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1.4rem; padding-top: .45rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
+
+.quiz-shell { width: min(100%, 70rem); }
+.quiz-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); align-items: start; gap: clamp(1rem, 2.3vw, 1.65rem); }
+.quiz-main { min-width: 0; }
+.quiz-top { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; margin-bottom: .6rem; }
+.quiz-top > .subtle { margin-left: -.6rem; }
+.mode-label { margin-left: auto; color: var(--muted); font-size: .9rem; font-weight: 680; }
+.timer {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: .6rem;
+  min-width: 4.25rem;
+  padding: .4rem .62rem;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.timer.urgent { background: var(--bad-bg); color: var(--bad); }
+.quiz-progress { margin-bottom: 1rem; }
+.quiz-progress > div { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; margin-bottom: .4rem; }
+.quiz-progress span { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.quiz-progress progress { background: var(--border); }
+.quiz-progress progress::-webkit-progress-bar { background: var(--border); }
+.question-card { padding: clamp(1rem, 3vw, 1.65rem); animation: rise .22s ease-out; }
+.question-meta, .review-meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .84rem; color: var(--muted); font-weight: 670; }
+.question-meta > div { display: flex; gap: .45rem; align-items: center; }
+.question-card h1 { margin: .7rem 0 1rem; font-size: clamp(1.2rem, 2.55vw, 1.62rem); line-height: 1.35; letter-spacing: -.025em; }
+.hint-button { font-size: .83rem; }
+.hint-button span { font-size: .82rem; color: var(--accent); }
+.star.starred { color: var(--accent); background: var(--accent-soft); }
+.options { display: grid; gap: .55rem; }
+.option {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.05rem;
+  gap: .62rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .6rem .72rem;
+  border-radius: .72rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  line-height: 1.4;
+  transition: border-color .16s, background-color .16s;
+}
+.option:hover:not([aria-disabled="true"]) { border-color: var(--accent); background: var(--inset); }
+.letter { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border-radius: .5rem; background: var(--inset); color: var(--muted); font-size: .85rem; font-weight: 800; }
+.option-mark { font-size: 1.05rem; font-weight: 850; text-align: center; }
+.option.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.option.correct { color: var(--good); border-color: var(--good); background: var(--good-bg); }
+.option.incorrect { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+.option:is(.correct, .incorrect, .selected) .letter { background: var(--surface); color: inherit; }
+.feedback { display: grid; gap: .15rem; margin-top: .85rem; color: var(--muted); }
+.feedback.positive strong { color: var(--good); }
+.feedback.negative strong { color: var(--bad); }
+.answer-note { font-size: .9rem; color: var(--muted); }
+.quiz-controls { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .75rem; }
+.quiz-controls > .primary { min-width: 7.5rem; }
+.quiz-aside { position: sticky; top: 1rem; margin-top: 3.25rem; }
+.navigator summary { display: flex; justify-content: space-between; gap: .6rem; align-items: center; min-height: 3rem; padding: .7rem .9rem; cursor: pointer; font-weight: 760; list-style: none; }
+.navigator summary::-webkit-details-marker { display: none; }
+.navigator summary small { margin-left: auto; color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.navigator summary::after { content: ""; width: .55rem; height: .55rem; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: .18rem; }
+.navigator[open] summary::after { transform: translateY(.18rem) rotate(225deg); }
+.question-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr)); gap: .3rem; padding: .1rem .65rem .65rem; max-height: 56vh; overflow: auto; }
+.number-button { min-height: 2.75rem; border: 1px solid var(--border); background: var(--inset); border-radius: .55rem; font-size: .85rem; font-weight: 710; }
+.number-button.filled { color: var(--accent); background: var(--accent-soft); }
+.number-button[aria-current="step"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.shortcut { color: var(--muted); font-size: .84rem; margin: .75rem .25rem; }
+
+.review-shell { width: min(100%, 59rem); }
+.back-button { margin: -.45rem 0 .5rem -.55rem; }
+.page-heading h1, .result-summary h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.05em; }
+.page-heading p, .result-summary p:not(.eyebrow) { color: var(--muted); margin-top: .35rem; }
+.result-summary { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: clamp(1rem, 3.5vw, 2rem); animation: rise .3s ease-out; }
+.result-summary h1 { margin-top: .35rem; }
+.score { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
+.score strong { color: var(--accent); font-weight: 840; font-size: clamp(2rem, 7vw, 4rem); line-height: 1.1; letter-spacing: -.055em; }
+.score span { color: var(--muted); }
+.result-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin: .65rem 0 1rem; }
+.result-counts > div { display: grid; justify-items: start; padding: .7rem; color: var(--muted); font-size: .89rem; }
+.result-counts strong.status { font-size: 1.28rem; margin-bottom: .2rem; }
+.inline-actions, .filters, .dialog-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.filters { margin-bottom: .7rem; }
+.review-list { display: grid; gap: .7rem; }
+.review-item, .empty { padding: 1rem; }
+.review-item h3 { margin-block: .5rem; font-size: 1.05rem; line-height: 1.33; }
+.review-item p { margin-top: .2rem; overflow-wrap: anywhere; }
+.review-item p b { margin-right: .3rem; }
+.status { padding: .15rem .5rem; border-radius: .4rem; background: var(--inset); color: var(--muted); line-height: 1.4; }
+.status.correct { color: var(--good); background: var(--good-bg); }
+.status.wrong { color: var(--bad); background: var(--bad-bg); }
+.bank-controls { display: flex; gap: .6rem; padding: .7rem; margin-top: 1rem; }
+.bank-controls input { min-width: 0; flex: 1; width: 100%; border: 1px solid var(--border); border-radius: .65rem; padding: .55rem .7rem; background: var(--inset); color: var(--text); }
+.bank-controls input::placeholder { color: var(--muted); }
+.bank-count { margin: .85rem 0 .55rem; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: .8rem; }
+.pagination span { white-space: nowrap; color: var(--muted); }
+
+dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 3rem #1c143a4a;
+}
+dialog::backdrop { background: #1a123475; }
+dialog h2 { margin-bottom: .55rem; font-size: 1.4rem; }
+dialog p { color: var(--muted); }
+.dialog-actions { justify-content: flex-end; margin-top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .hero-type { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(-8deg) translateY(-5px); } }
+}
+@media (max-width: 850px) {
+  .hero-type { width: 30%; right: .75rem; }
+  .hero-content { width: min(74%, 38rem); }
+  .quiz-columns { grid-template-columns: minmax(0, 1fr) minmax(11rem, 13rem); }
+}
+@media (max-width: 700px) {
+  .hero-type { opacity: .35; width: 36%; right: .1rem; top: -.75rem; }
+  .hero-type span { top: 17%; }
+  .hero-type b { bottom: auto; top: 42%; }
+  .hero-content { width: min(100%, 38rem); }
+  .overview { grid-template-columns: 1fr; gap: .75rem; }
+  .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz-columns { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .quiz-aside { position: static; margin-top: 0; }
+  .shortcut { display: none; }
+  .quiz-controls { position: sticky; bottom: 0; z-index: 1; padding: .48rem 0 max(.48rem, env(safe-area-inset-bottom)); background: var(--page); }
+  .quiz-controls > .primary { min-width: 5.75rem; }
+}
+@media (max-width: 430px) {
+  .topbar-inner { min-height: 3.85rem; }
+  .topbar-actions { gap: .15rem; }
+  .topbar-actions .subtle { padding: .5rem .32rem; font-size: .82rem; }
+  .brand { gap: .48rem; font-size: .94rem; }
+  .brand small { font-size: .7rem; }
+  .brand-mark { width: 2.1rem; height: 2.1rem; flex-basis: 2.1rem; border-radius: .65rem; }
+  .shell { padding-top: .9rem; }
+  .hero { border-radius: 1.08rem; }
+  .hero-type { display: none; }
+  .section-card { min-height: 8.4rem; padding: .72rem; gap: .42rem; }
+  .section-card-top { align-items: start; flex-direction: column; gap: .13rem; }
+  .section-card > strong { font-size: 1rem; }
+  .tools-grid { grid-template-columns: minmax(0, 1fr); }
+  .quiz-controls .button, .quiz-controls .text-button { padding-inline: .55rem; }
+  .bank-controls { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-action="home" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">В<span>1</span></span>
+        <span>Русский язык <small>Тренажёр к экзамену</small></span>
+      </button>
+      <nav class="topbar-actions" aria-label="Основная навигация">
+        <button class="button subtle top-bank" data-action="bank">Банк вопросов</button>
+        <button class="icon-button" id="theme-button" type="button" data-action="theme" aria-label="Включить тёмную тему">☾</button>
+      </nav>
+    </div>
+  </header>
+  <main id="app"></main>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel" autofocus>Отмена</button>
+        <button class="button primary" value="confirm" id="dialog-confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <script type="application/json" id="question-data">[{"id":1,"prompt":"О каком языке говорил А.Н.Толстой: «Русский язык должен стать мировым языком. Настанет время (и оно не за горами) – русский язык начнут изучать по всем меридианам земного шара» (1934 г.)? Выберите подходящий ответ:","options":["о русском языке","о мировом языке","об иностранном языке","о языке программирования","об исчезающем языке"],"correct":0},{"id":2,"prompt":"Выберите подходящий вариант: Русский язык является …","options":["распространенным языком в мире","самым редким языком в мире","бесписьменным языком","языком программирования","исчезающим языком"],"correct":0},{"id":3,"prompt":"Выберите подходящий вариант: Русский язык – это родной язык … народа.","options":["русского","русской","русских","русском","русский"],"correct":0},{"id":4,"prompt":"Выберите глагол в настоящем времени: Русский язык … функцию межнационального общения.","options":["выполняет","выполнять","выполняют","выполнит","выполняла"],"correct":0,"note":"В исходной фразе допустимо и будущее время «выполнит». В задании уточнено настоящее время."},{"id":5,"prompt":"Выберите правильный вариант: Республика Казахстан – государство с полиэтническим … .","options":["населением","населению","населении","населения","население"],"correct":0},{"id":6,"prompt":"Восстановите предложение. Поставьте имя существительное в нужную форму: Нам дан во … самый богатый, меткий, могучий и поистине волшебный русский язык. (К.Паустовский)","options":["владение","владения","владению","владением","владении"],"correct":0},{"id":7,"prompt":"Выберите вариант, в котором прилагательное употреблено во множественном числе:","options":["русские туристы","русский поэт","русская литература","русское слово","русский язык"],"correct":0},{"id":8,"prompt":"Восстановите глаголы: Иван … в магазин, … в магазин 10 минут, … в магазин, … в магазине полчаса, … домой из магазина, … домой 10 минут, … домой. Он сейчас дома и пишет эссе на русском языке.","options":["пошёл, шёл, пришёл, был, пошёл, шёл, пришёл","шёл, шёл, зашёл, был, шёл, пришёл, пришёл","пошла, шла, зашла, была, пошла, пришла, пришла","пошли, шли, пришли, были, пошли, шли, пришли","пошёл, пришёл, шёл, был, пошёл, шёл, шёл"],"correct":0},{"id":9,"prompt":"Выберите правильный вариант: Чей это словарь? Это словарь … .","options":["Ивана","Иван","Ивану","Иваном","Иване"],"correct":0},{"id":10,"prompt":"Выберите правильный вариант: Я приехал из … .","options":["России","Россия","Россию","Россией","российский"],"correct":0},{"id":11,"prompt":"Выберите правильный вариант: На уроке мы переводили стихи ... .","options":["Пушкина","Пушкин","Пушкину","Пушкине","Пушкиным"],"correct":0},{"id":12,"prompt":"Выберите глагол в правильной форме: Кто … стихи Пушкина на уроке?","options":["переводил","переводила","переводили","переводить","перевести"],"correct":0},{"id":13,"prompt":"Восстановите в предложении глаголы, поставьте их в правильную форму: Раньше студенты … домашнее задание, и сегодня они тоже … домашнее задание.","options":["не делали, не делают","не делал, не делает","не делать, не сделать","не делала, не сделает","не сделали, не сделают"],"correct":0},{"id":14,"prompt":"Сегодня и вчера Юля работала, а в воскресенье у неё был выходной. Восстановите предложение: Сегодня Юля …, вчера она тоже …, а в воскресенье … .","options":["работает, работала, отдыхала","работает, работал, отдыхал","работают, работали, отдыхали","работает, отдыхала, работала","работал, работал, отдыхал"],"correct":0,"note":"Два исходных набора подходят по грамматике. Уточнено, что Юля работала два дня подряд."},{"id":15,"prompt":"Восстановите сообщение: Раньше я … только по-казахски и по-английски, а теперь уже хорошо … по-русски.","options":["говорил, говорю","говорили, говорят","сказал, скажу","сказали, скажем","говорить, говорить"],"correct":0},{"id":16,"prompt":"Укажите, какие знаки препинания нужно поставить в предложении: Художник Вася хорошо рисует но плохо знает русский язык","options":[", .",", , .",".","– .",": ."],"correct":0},{"id":17,"prompt":"Выберите правильный вариант: Студенты слушали интересные … .","options":["лекции","лекцию","лекциям","лекций","лекциями"],"correct":0},{"id":18,"prompt":"Выберите вариант, в котором пропущен предлог:","options":["слушать музыку смартфоне","петь караоке","пить колу","делать селфи","смотреть телевизор"],"correct":0},{"id":19,"prompt":"На какой вопрос отвечает выделенное слово в каждом предложении? Скоро ЗИМА. Наши первые экзамены ЗИМОЙ.","options":["что? когда?","кто? когда?","что? как?","что? сколько?","кто? какие?"],"correct":0,"note":"В первой фразе задаём вопрос «что?», во второй «когда?». Анализируются формы «зима» и «зимой»."},{"id":20,"prompt":"Выберите правильный вариант: Я была в Хабаровске. Этот русский город находится на …, не очень далеко от Токио.","options":["востоке","восток","востока","востоку","востоком"],"correct":0},{"id":21,"prompt":"Выберите правильный вариант: Мой самый интересный отпуск был в Сочи, когда там … Олимпийские игры. Это … город на юге. Турция близко. Море …","options":["были, русский, тёплое.","был, русский, тёплый.","были, русская, тёплое.","было, русский, тёплое.","были, русские, тёплые."],"correct":0},{"id":22,"prompt":"Восстановите предложение, выбрав правильный вариант: Вы …, что я … в университете и … в кафе и … долго …","options":["знаете, учусь, работаю, не могу, отдыхать.","знаешь, учусь, работаю, не мог, отдыхать.","знаете, учу, работаю, не могу, отдыхаю.","знать, учить, работать, не мог, отдыхал.","знают, учусь, работать, не могут, отдыхать."],"correct":0},{"id":23,"prompt":"Чехов был на Сахалине и работал на Сахалине. Замените повтор: Чехов был на Сахалине и работал … .","options":["там","вокруг","вверху","вблизи","сюда"],"correct":0,"note":"Контекст уточнён: «там» означает «на Сахалине»."},{"id":24,"prompt":"Выберите подходящее подлежащее: Это Зимний дворец. Там раньше жили … .","options":["русские цари","русский царь","русском царе","русскими царями","русских царей"],"correct":0,"note":"«Жили» согласуется с подлежащим во множественном числе."},{"id":25,"prompt":"Выберите правильный вариант: Раньше на столе всегда стоял самовар, … в России всегда любили и любят пить чай.","options":["потому что","тогда","как будто","чтобы","прежде чем"],"correct":0},{"id":26,"prompt":"Выберите предложение, которое продолжает содержание следующего: К сожалению, я ещё не был в России.","options":["Но я много читал и слышал о России и её природе, об озере Байкал, о Сахалине.","Год назад я была в Санкт-Петербурге.","Обычно я отдыхаю зимой или осенью.","Летом в Барселоне только туристы.","Это русский самовар."],"correct":0},{"id":27,"prompt":"Выберите ряд, в котором все существительные во множественном числе: Тут часто бывают … .","options":["концерты, выставки, лекции.","концерт, выставка, лекция.","концерт, выставку, лекцию.","концертах, выставках, лекциях.","концертов, выставок, лекций."],"correct":0,"note":"Изначально единственное число можно было прочитать как перечисление. В задании уточнён требуемый выбор форм."},{"id":28,"prompt":"Выберите правильный вариант: Каждый день я … пешком или … на метро или на самокате.","options":["хожу, езжу","езжу, езжу","иду, хожу","ходить, ездить","идти, ехать"],"correct":0},{"id":29,"prompt":"Выберите правильный вариант: В Москве живёт мой друг Слава. Он тоже …","options":["модельер-дизайнер.","модельеры-дизайнеры.","модельером-дизайнером.","модельера-дизайнера.","модельеру-дизайнеру."],"correct":0},{"id":30,"prompt":"В каком произведении Абай высоко отозвался о значении русского языка?","options":["в «Словах назидания»","в поэме «Масгуд»","в стихах, посвященных временам года","в поэме «Искандер»","в «Сказании об Азиме»"],"correct":0},{"id":31,"prompt":"Выберите правильный вариант: Вот … группа. Это … преподаватель.","options":["наша, наш","наш, наша","наши, наш","наше, наша","наш, наш"],"correct":0},{"id":32,"prompt":"Выберите правильный вариант: Это Ахмет. … бизнесмен. Вот Нина. … преподаватель.","options":["Он. Она","Он. Он","Она. Она","Они. Они","Она. Он"],"correct":0},{"id":33,"prompt":"Выберите правильный вариант: Мы … селфи с нашей группой и … в «Инстаграме».","options":["сделали, опубликовали","сделал, опубликовал","сделала, опубликовала","сделать, опубликовать","делать, публиковать"],"correct":0},{"id":34,"prompt":"Какие из этих слов отвечают на вопрос КТО?","options":["человек, тётя, преподаватель","море, журнал, город","чашка, кафе, ресторан","здание, аудитория, площадь","карандаш, университет, такси"],"correct":0},{"id":35,"prompt":"ЗДРАВСТВУЙТЕ, ДОБРЫЙ ДЕНЬ, ДОБРЫЙ ВЕЧЕР – это слова для","options":["приветствия","обращения","извинения","просьбы","знакомства"],"correct":0},{"id":36,"prompt":"Словами ИЗВИНИТЕ, ПРОШУ ПРОЩЕНИЯ, ПРИНОШУ СВОИ ИЗВИНЕНИЯ можно выразить:","options":["извинение","приветствие","обращение","просьба","знакомство"],"correct":0},{"id":37,"prompt":"Слова ПОЖАЛУЙСТА, ОЧЕНЬ ПРОШУ, СДЕЛАЙТЕ МИЛОСТЬ выражают:","options":["просьбу","извинение","приветствие","обращение","знакомство"],"correct":0},{"id":38,"prompt":"Слова РАЗРЕШИТЕ ПРЕДСТАВИТЬ, ЗНАКОМЬТЕСЬ, ПОЗНАКОМЬТЕСЬ употребляются для:","options":["знакомства","просьбы","извинения","приветствия","обращения"],"correct":0},{"id":39,"prompt":"Ситуация, соответствующая форме речевого этикета ДО ВСТРЕЧИ, ДО СВИДАНИЯ, ВСЕГО ДОБРОГО:","options":["прощание","поздравление","пожелание","комплимент","приглашение"],"correct":0},{"id":40,"prompt":"Ситуация, соответствующая форме речевого этикета ОТ ВСЕГО СЕРДЦА, РАЗРЕШИТЕ ПОЗДРАВИТЬ, ПОЗДРАВЛЯЮ С ПРАЗДНИКОМ:","options":["поздравление","пожелание","комплимент","приглашение","прощание"],"correct":0},{"id":41,"prompt":"Ситуация, соответствующая форме речевого этикета ЖЕЛАЮ ОТ ЧИСТОГО СЕРДЦА, ОТ ВСЕЙ ДУШИ, С НАИЛУЧШИМИ ПОЖЕЛАНИЯМИ:","options":["пожелание","поздравление","комплимент","приглашение","прощание"],"correct":0},{"id":42,"prompt":"Как называются слова, близкие по значению, но разные по написанию и звучанию?","options":["синонимы","антонимы","фразеологизмы","омонимы","неологизмы"],"correct":0},{"id":43,"prompt":"Назовите основную функцию языка","options":["функция общения","накопительная","эмоциональная","эстетическая","оценочная"],"correct":0},{"id":44,"prompt":"Вид речи, при котором происходит непосредственный обмен высказываниями между двумя или несколькими людьми.","options":["диалог","внутренняя речь","монологическая речь","письменная речь","невербальная речь"],"correct":0},{"id":45,"prompt":"Форма речи, связанная с выражением и восприятием мыслей в графической форме (с помощью букв)","options":["письменная речь","устная речь","внешняя речь","внутренняя речь","диалогическая речь"],"correct":0},{"id":46,"prompt":"Как называется речь одного человека, обращенная к группе слушателей (собеседников)?","options":["монологическая речь","диалогическая речь","внешняя речь","внутренняя речь","письменная речь"],"correct":0},{"id":47,"prompt":"Слова, противоположные по значению – это","options":["антонимы","синонимы","омонимы","неологизмы","архаизмы"],"correct":0},{"id":48,"prompt":"Укажите паронимы","options":["искусный - искусственный","белый - черный","холодный - теплый","горячий - обжигающий","твердый - мягкий"],"correct":0},{"id":49,"prompt":"Укажите употребление слова в прямом, основном значении","options":["легкая корзина","легкий завтрак","легкий характер","легкий сон","легкий ветер"],"correct":0},{"id":50,"prompt":"Выберите правильный вариант: уверенность в завтрашнем … .","options":["дне","дня","днем","день","днями"],"correct":0},{"id":51,"prompt":"Выберите предложение, в котором знаки препинания расставлены верно:","options":["Работа для женщины – это место, где можно проявить свои способности, это сфера общения, в которой к женщине нередко относятся лучше, чем дома.","Работа для женщины – это место, где можно проявить свои способности это сфера общения, в которой к женщине нередко относятся лучше, чем дома.","Работа для женщины – это место, где можно проявить свои способности, это сфера общения в которой к женщине нередко относятся лучше, чем дома.","Работа для женщины – это место где можно проявить свои способности, это сфера общения в которой к женщине нередко относятся лучше, чем дома.","Работа для женщины – это место, где можно проявить свои способности, это сфера общения, в которой к женщине нередко относятся лучше чем дома."],"correct":0},{"id":52,"prompt":"Выберите правильный вариант: Среди факторов, по которым люди ценят свою жизнь, важное место занимает принадлежность к определенному … коллективу.","options":["трудовому","трудовая","трудовой","трудовым","трудовом"],"correct":0},{"id":53,"prompt":"Определите падеж слов БЕЗРАБОТИЦА, ИНФЛЯЦИЯ, КРИЗИС, КАТАСТРОФА в предложении: Второй фактор, заставляющий женщин держаться за работу – неуверенность в завтрашнем дне, вызванная безработицей, инфляцией, экономическим кризисом, экологическими катастрофами и др.","options":["Т.п.","И.п.","Р.п.","Д.п.","П.п."],"correct":0},{"id":54,"prompt":"Выберите простую сравнительную степень для прилагательного СОВРЕМЕННЫЕ:","options":["современнее","современен","современно","самый современный","более современный"],"correct":0},{"id":55,"prompt":"Определите разряд местоимения:\nДети перестали заботиться о СВОИХ родителях.","options":["притяжательное","возвратное","личное","указательное","отрицательное"],"correct":0},{"id":56,"prompt":"Определите разряд местоимения ИХ: Это так называемый конфликт «отцов и детей», который выражается в их разном отношении к существующим в жизни проблемам.","options":["притяжательное","личное","вопросительное","возвратное","указательное"],"correct":0},{"id":57,"prompt":"Определите лексическое значение слова ПРОБЛЕМА:","options":["сложный вопрос, задача, требующие разрешения, исследования.","столкновение, серьёзное разногласие, спор.","разговор между двумя или несколькими лицами.","группа живущих вместе родственников.","чувство самоотверженной, сердечной привязанности."],"correct":0},{"id":58,"prompt":"Выберите глагол совершенного вида:","options":["перестали","говорит","приводит","заключаются","играют"],"correct":0},{"id":59,"prompt":"Выберите правильный вариант окончаний:\nСовременные социальные проблемы семьи заключаются в ослаблении связей между ...","options":["родственниками, родителями и детьми.","родственники, родители и дети.","родственников, родителей и детей.","родственникам, родителям и детям.","родственниках, родителях и детях."],"correct":0},{"id":60,"prompt":"Выберите правильный вариант слова СЕМЬЯ в творительном падеже:","options":["семьей","семья","семье","семью","семьи"],"correct":0},{"id":61,"prompt":"Выберите предложение с глаголом несовершенного вида:","options":["Большак нес основную тяжесть сельскохозяйственных работ, строительства.","Благодаря этому дети получили наглядный урок совместного обсуждения дел.","Он собрал на семейный совет всю семью.","Это привело к глубоким негативным последствиям.","Работа для женщины – это возможность проявить свои способности."],"correct":0},{"id":62,"prompt":"В каком варианте существительное употреблено в творительном падеже?","options":["особым уважением","карточный домик","жена большака","с самого детства","личный пример"],"correct":0},{"id":63,"prompt":"Выберите правильный вариант: Дом без мужчины – карточный домик, в котором всё …","options":["хрупко и ненадежно.","хрупкий и ненадежный.","хрупкие и ненадежные.","хрупок и ненадежен.","хрупкая и ненадежная."],"correct":0,"note":"Нужны слова, согласованные с подлежащим «всё». Выбранная форма зависит от «всё», а не от слова «домик»."},{"id":64,"prompt":"Выберите правильный вариант окончаний: Долг женщины – быть хранительниц… семейн… очаг… .","options":["-ей, -ого, -а.","-ой, -ово, -а.","-ый, -аго, -и.","-ей, -ого, -ов.","-эй, -ых, -а."],"correct":0},{"id":65,"prompt":"Выберите предложение, в котором знаки препинания расставлены верно:","options":["Мать показывала личный пример любви, заботы, чуткости, нежности.","Мать показывала личный пример любви заботы, чуткости, нежности.","Мать показывала личный пример любви, заботы, чуткости нежности.","Мать, показывала, личный пример любви, заботы, чуткости, нежности.","Мать показывала личный пример любви, заботы чуткости, нежности."],"correct":0},{"id":66,"prompt":"Определите падеж слов ЭЛЕМЕНТ и ВОСПИТАНИЕ в предложении: Такое отношение было важным элементом нравственного воспитания, которое закладывалось с самого детства.","options":["Т.п., Р.п.","И.п., Р.п.","Т.п., В.п.","П.п., Р.п.","Д.п., П.п."],"correct":0},{"id":67,"prompt":"Выберите правильный вариант: Долг мужчины – заботиться о семье, брать на себя самые сложные … .","options":["обязанности","обязанность","обязанностям","обязанностей","обязанностями"],"correct":0},{"id":68,"prompt":"Определите падеж существительного ПРИНЦИП в предложении: Вся культура поведения строилась на принципе уважительного отношения к мужчинам и старшим членам семьи.","options":["П.п.","В.п.","И.п.","Т.п.","Р.п."],"correct":0},{"id":69,"prompt":"Укажите разряд местоимения ОН:","options":["личное","указательное","определительное","возвратное","вопросительное"],"correct":0},{"id":70,"prompt":"Выберите правильный вариант: Рекомендовать единый для всех … распорядок дня невозможно.","options":["студентов","студенты","студентами","о студентах","студент"],"correct":0},{"id":71,"prompt":"Выберите правильный вариант: Физиологической нормой для ... является 10-11 часов в сутки.","options":["занятий учебным трудом","занятиям учебным трудом","занятиями учебным трудом","занятиях учебным трудом","занятие учебным трудом"],"correct":0},{"id":72,"prompt":"Выберите правильный вариант: Следует помнить, что самыми … днями недели являются среда и четверг.","options":["продуктивными","продуктивные","продуктивных","продуктивным","продуктивный"],"correct":0},{"id":73,"prompt":"Выберите правильный вариант: Можно рекомендовать … вариант распределения суточного времени студента.","options":["примерный","примерные","примерная","примерное","примерному"],"correct":0},{"id":74,"prompt":"Выберите правильный вариант: Воскресенье должно стать днем активн… физическ… труда и отдыха.","options":["-ого, -ого","-ого, -его","-ому, -ому","-ому, -ему","-ого, -аго"],"correct":0},{"id":75,"prompt":"Укажите имя существительное женского рода:","options":["мать","ребёнок","студент","луч","день"],"correct":0},{"id":76,"prompt":"Укажите имя существительное среднего рода:","options":["общество","труд","университет","храбрость","польза"],"correct":0},{"id":77,"prompt":"Укажите имя существительное мужского рода:","options":["режим","дочь","счастье","нравственность","любовь"],"correct":0},{"id":78,"prompt":"Укажите имя существительное во множественном числе:","options":["кумиры","молодёжь","доброта","цвет","любовь"],"correct":0},{"id":79,"prompt":"Определите тему: «Учебные занятия планируются по 4-6 часов. Самостоятельной работе по выполнению домашних и других видов внеаудиторных занятий отводится 3,5-4 часа. На общественные и культурные мероприятия и спорт по 1,5 часа, питание, самообслуживание и переезды на транспорте – 3 часа, другие виды работы – 0,5 часа, на сон 7-8 часов».","options":["режим дня","юрта","молодёжь и наука","роль мужчины и женщины в семье","первая женщина-журналист"],"correct":0},{"id":80,"prompt":"Выберите правильный вариант: У казахов есть одно … качество.","options":["замечательное","замечательные","замечательная","замечательный","замечательную"],"correct":0},{"id":81,"prompt":"Что такое текст?","options":["Одно или несколько связанных предложений, образующих законченное высказывание.","это любые предложения, следующие одно за другим","это высказывание своего мнения","это монолог","это полилог"],"correct":0,"note":"Связность и смысловая завершённость важнее числа предложений. Текст может состоять из одного предложения."},{"id":82,"prompt":"Что такое тема текста?","options":["это то, о чем говорится в тексте","это то, о чем сказано в первом предложении текста","это мнение автора","это построение произведения","это зачин текста"],"correct":0},{"id":83,"prompt":"Слова, которые содержат основной смысл высказывания","options":["ключевые слова","омонимы","многозначные слова","антонимы","однозначные слова"],"correct":0},{"id":84,"prompt":"Вы обещали перезвонить, решив проблему к определенному сроку. Однако решить ее не удается. Что будете делать?","options":["Позвоню и договорюсь о новом сроке","Позвоню, когда решу; раз не звоню, значит, не решил еще","Если есть необходимость, позвонит сам","Не стану звонить.","Прекращу всякое общение"],"correct":0},{"id":85,"prompt":"Вы не поняли своего собеседника из-за плохой дикции, вы ему скажете:","options":["Могу ли я задать Вам несколько вопросов, чтобы убедиться в правильности моего понимания?","Не понял… что?!","Говорите четче","Выражайтесь понятней","А теперь можно понятней выражаться"],"correct":0},{"id":86,"prompt":"Как вы продолжите разговор после того, как его прервали?","options":["Простите, нас разъединили","Ну, здравствуйте еще раз…","Что у вас там со связью?","Запамятовал.., это не с вами я разговаривал три минуты назад?","А куда я попал?"],"correct":0},{"id":87,"prompt":"Выберите предпочтительную фразу для ответа на звонок:","options":["Здравствуйте, я Вас слушаю.","На проводе.","Да…","Вам кого?","Алло, кто это?"],"correct":0},{"id":88,"prompt":"Если по телефону спросят не Вас, а временно отсутствующего сотрудника, Вы скажете:","options":["Он вышел. Ему что-нибудь передать? Кому он должен перезвонить? Могу я записать ваши координаты?","Его нет, когда будет, не знаю","Перезвоните часа через два","И зачем он Вам?","А кто спрашивает?"],"correct":0},{"id":89,"prompt":"Выберите самую подходящую фразу для завершения разговора.","options":["Приятно было Вас слышать. Кажется, на сегодня мы решили все вопросы. Всего вам доброго","Пока!","Не думал, что общение с вами доставит такое наслаждение","До скорой встречи!","Ну все, до свидания. Вы меня утомили."],"correct":0},{"id":90,"prompt":"Выберите ряд слов, относящийся к теме «Казахстан»","options":["степь, мелкосопочник, полупустыня","сад, огород, дача","дерево, гармония, айсберг","балкон, гостиная, одеяло","звезда, вакуум, планета"],"correct":0},{"id":91,"prompt":"Выберите правильный вариант: Главный город государства – это … .","options":["столица","мегаполис","район","центр","родина"],"correct":0},{"id":92,"prompt":"Выберите строку с вопросом, ответ на который – «Да»:","options":["Столица Казахстана – город Астана?","Столица Казахстана – город Алматы?","Столица Казахстана – город Кокшетау?","Столица Казахстана – город Караганда?","Столица Казахстана – город Тараз?"],"correct":0},{"id":93,"prompt":"Укажите словосочетание с качественным прилагательным в прямом значении:","options":["чистое небо","лесная полоса","золотые руки","родной язык","железная дорога"],"correct":0,"note":"«Чистое» в прямом значении обозначает качество. «Золотые руки» — переносное употребление."},{"id":94,"prompt":"Выберите правильный вариант: Студент взял справочник по педагогике, потому что в следующем году он будет учиться на ... факультете.","options":["педагогическом","юридическом","историческом","филологическом","экономическом"],"correct":0},{"id":95,"prompt":"Выберите местоимение, которое указывает на друга: Он позвонил другу и поблагодарил … за хороший рецепт.","options":["его","её","меня","их","тебя"],"correct":0,"note":"Местоимение «его» указывает на друга."},{"id":96,"prompt":"Выберите форму глагола «пойти»: На улице было тепло и солнечно, поэтому в театр я … пешком.","options":["пошел","поехал","побежал","полетел","еду"],"correct":0,"note":"Чтобы исключить грамматически возможное «побежал», в задании указан нужный глагол."},{"id":97,"prompt":"Выберите правильный вариант: В буфете мы выпили ... кофе и съели пирожное.","options":["чёрный","чёрное","свежее","чёрную","вкусное"],"correct":0},{"id":98,"prompt":"Выберите правильный вариант: Мы решили ходить в театр каждую ... .","options":["субботу","день","выходные","воскресенье","месяц"],"correct":0},{"id":99,"prompt":"Выберите правильный вариант: Мой друг попал в беду. … нужна моя помощь.","options":["Ему","Ей","Мне","Им","Вам"],"correct":0},{"id":100,"prompt":"Выберите правильный вариант: В … городе я нашел много новых друзей.","options":["этом","этой","это","той","этих"],"correct":0},{"id":101,"prompt":"Выберите правильный вариант: Извините, это … место.","options":["моё","моя","мой","мои","твой"],"correct":0},{"id":102,"prompt":"Выберите форму глагола «идти»: Сегодня я не … в университет.","options":["иду","бегу","хожу","езжу","буду"],"correct":0,"note":"Другие глаголы движения могут подходить при другом смысле. Задан глагол «идти»."},{"id":103,"prompt":"Выберите правильный вариант: Ребята, ... мой друг!","options":["это","этот","эта","эти","тот"],"correct":0},{"id":104,"prompt":"Выберите правильный вариант: Привет! Ты идешь …?","options":["на стадион","в концерт","на театр","в домой","в улицу"],"correct":0},{"id":105,"prompt":"Выберите правильный вариант: Это Мария. Она очень …","options":["умная","добрый","красивый","хорошее","интересный"],"correct":0},{"id":106,"prompt":"Выберите правильный вариант окончания пословицы: Встречают по одежке, а провожают … .","options":["по уму","по красоте","по добру","по словам","по деньгам"],"correct":0},{"id":107,"prompt":"Выберите правильный вариант: Я уже 10 лет занимаюсь … .","options":["футболом","рисование","вязанию","танцы","спорте"],"correct":0},{"id":108,"prompt":"Выберите правильный вариант: Завтра я еду … поезде … Астану.","options":["на, в","в, в","на, на","в, на","о, за"],"correct":0},{"id":109,"prompt":"Выберите правильный вариант: Это мои родители. Я … очень люблю.","options":["их","тебя","вам","себя","нас"],"correct":0},{"id":110,"prompt":"Выберите правильный вариант: Вчера мы сходили на спектакль, … длился два часа.","options":["который","которая","которое","которые","о которых"],"correct":0},{"id":111,"prompt":"Выберите правильный вариант ответа собеседнику:\n- С кем ты вчера ходил в кино?","options":["- С подругой.","- К подруге.","- У подруги.","- О подруге.","- От подруги."],"correct":0},{"id":112,"prompt":"Выберите правильный вариант ответа: Расскажи немного ... экскурсии.","options":["об","в","к","из","у"],"correct":0},{"id":113,"prompt":"Выберите правильный вариант ответа: Мимо меня ... машины и ... люди.","options":["ехали, шли","летели, ехали","шли, бежали","ходили, ходили","плыли, ехали"],"correct":0},{"id":114,"prompt":"Выберите правильный вариант: Я всегда мечтал учиться ... университете … юриста.","options":["в, на","на, в","в, в","с, до","в, за"],"correct":0},{"id":115,"prompt":"Выберите строку антонимов:","options":["земля, небо","беркут, орел","орнамент, узор","герб, гимн","родина, столица"],"correct":0},{"id":116,"prompt":"Определите тему текста. 4 июня 1992 года были впервые утверждены государственные символы независимого Казахстана. Государственные символы Республики Казахстан — государственный флаг, государственный герб и государственный гимн.","options":["Государственная символика Казахстана","Моя Родина – Казахстан","Первый Президент Республики Казахстан","Любовь к родному краю","Современный Казахстан"],"correct":0,"note":"Ответ определяется темой отрывка. В исходном тексте среди авторов гимна не назван композитор Шамши Калдаяков. В квизе оставлены утверждения о составе государственных символов."},{"id":117,"prompt":"Выберите пословицу о родине:","options":["Тепло родины своей огня намного горячей.","Цыплят по осени считают.","Красна изба углами, а человек – речами.","Кто рано встает, тому бог подает.","Семь раз отмерь, один раз отрежь."],"correct":0},{"id":118,"prompt":"Выберите правильный вариант: Слова: вокзал, аэродром … рода.","options":["мужского","женского","среднего","общего","разного"],"correct":0},{"id":119,"prompt":"Выберите правильный вариант постановки местоимения «мой»:\n… любовь, … Отчизна,\n… край, … светлый дух земной!","options":["Моя, моя, мой, мой","Мой, мой, моя, моя","Моя, моё, мой, мой","Мои, мои, моё, моё","Моя, моя, мои, моё"],"correct":0},{"id":120,"prompt":"Синоним к слову Отчизна:","options":["Родина","Дружба","Любовь","Солнце","Независимость"],"correct":0},{"id":121,"prompt":"Выберите правильный вариант: Представители более 130 национальностей … в мире и согласии.","options":["живут","живешь","живете","живем","жило"],"correct":0},{"id":122,"prompt":"Выберите правильный вариант: … девушка в 1902 году окончила русско-казахскую гимназию в Костанае.","options":["Целеустремлённая и талантливая","Целеустремлённую и талантливую","Целеустремлённый и талантливый","Целеустремлённые и талантливые","Целеустремлённой и талантливой"],"correct":0},{"id":123,"prompt":"Определите падеж существительного ПОЭЗИЯ в предложении: Назипа очень любила поэзию великого Абая.","options":["В.п.","И.п.","Р.п.","Д.п.","Т.п."],"correct":0},{"id":124,"prompt":"Выберите правильный вариант: В 1917 году Назипа … в съезде казахов Семипалатинской области и … в Правление съезда.","options":["участвует, входит","участвуешь, входишь","участвуем, входим","участвую, вхожу","участвовать, входить"],"correct":0},{"id":125,"prompt":"Выберите подходящий глагол. Журналистка готовит статью и думает: «О чём … в такой обстановке?»","options":["писать","стирать","играть","бежать","лазать"],"correct":0,"note":"Тема разговора уточнена: героиня готовит статью."},{"id":126,"prompt":"Выберите предложение, в котором знаки препинания расставлены верно:","options":["Находясь на этой работе, она стала известна как главный специалист по подготовке казахской азбуки.","Оставалось одно: писать правду невзирая на то что творится вокруг.","Какими бы, жестокими ни были, споры они слушались слова старших иногда отменяя смертные приговоры.","Казахстанские журналисты – не забыли о священных, качествах слова.","«Голову можно отрезать, но язык отрезать нельзя» говорят в таких случаях."],"correct":0},{"id":127,"prompt":"Выберите правильный вариант: … журналист не останавливается на этом, активно участвует в жизни народа и страны, пишет статьи на злобу дня.","options":["Пламенный","Пламенного","Пламенные","Пламенному","Пламенным"],"correct":0},{"id":128,"prompt":"Выберите правильный вариант: Современн… общество уже давно почувствовало остр… необходимость в повышении уровня культуры поведения и общения.","options":["ое, ую","ая, ому","ый, юю","ого, ами","ах, ым"],"correct":0},{"id":129,"prompt":"Выберите правильный вариант: Важно подчеркнуть, … в речевом этикете передается социальная информация о говорящем и его адресате.","options":["что","потому что","для этого","поэтому","чтобы"],"correct":0},{"id":130,"prompt":"Выберите вариант с глаголом несовершенного вида:","options":["включает в себя","напишет скоро","скажет вовремя","поможет составить текст","покажет новый наряд"],"correct":0},{"id":131,"prompt":"Выберите предложение, в котором знаки препинания расставлены верно:","options":["Широкое понятие культуры непременно включает в себя то, что называют культурой общения, культурой речевого поведения.","Таким образом, выбор наиболее уместного выражения речевого этикета, и составляет правила (да и искусство) вступления в коммуникацию.","Находясь, на этой работе, она стала известна, как главный специалист по подготовке казахской азбуки.","С этого времени, она пишет для газет, «Казах», «Сарыарка» и «Алаш».","Она собирает, людей пропагандирует высокое поэтическое искусство, знакомит читателей, и слушателей с творчеством поэта, читает его стихи."],"correct":0},{"id":132,"prompt":"Выберите прилагательное женского рода:","options":["храбрая","важное","белые","личное","первый"],"correct":0},{"id":133,"prompt":"Выберите правильный вариант: Это связано с потребностью людей познать, как нужно вести себя в той или иной … обстановке, как правильно устанавливать и поддерживать …, а через него и … контакт.","options":["речевой, деловой, дружеский","речевая, деловая, дружеская","речевое, деловое, дружеские","речевые, деловые, дружеские","речевую, деловой, дружескому"],"correct":0},{"id":134,"prompt":"Выберите правильный вариант: Мард побывал в гостях у одного из … .","options":["батыров","батыры","батырами","батыр","батырах"],"correct":0},{"id":135,"prompt":"Выберите правильный вариант: Толстая кошма … от зимней стужи, она же … от палящих лучей солнца.","options":["предохраняла, защищала","предохранял, защищал","предохраняло, защищало","предохраняли, защищали","предохранял, защищался"],"correct":0},{"id":136,"prompt":"Выберите правильный вариант: Но гениальность юрты заключается не только в вышеперечисленных достоинствах, но и в том, … юрте не страшны практически никакие природные катаклизмы.","options":["что","поэтому","потому что","для","как"],"correct":0},{"id":137,"prompt":"Выберите правильный вариант: Это … создание творческого гения народа-кочевника служило не только жильем, но и показывало время.","options":["удивительное","удивительный","удивительная","удивительные","удивительным"],"correct":0},{"id":138,"prompt":"Определите падеж существительного ЮРТА в предложении: Строение юрты без особых проблем выдерживает сильнейшие ураганы и землетрясения.","options":["Р.п.","И.п.","П.п.","Т.п.","Д.п."],"correct":0},{"id":139,"prompt":"Определите падеж прилагательного УДИВИТЕЛЬНЫЙ в предложении: Удивительным образом летом в юрте царит желанная прохлада.","options":["Т.п.","И.п.","Р.п.","П.п.","Д.п."],"correct":0},{"id":140,"prompt":"Выберите вариант, в котором все прилагательные качественные:","options":["ясный, хитрый, умный","деревянный, чистый, стальной","круглый, крупный, лисий","интересный, золотой, наземный","крутой, лёгкий, японский"],"correct":0},{"id":141,"prompt":"Выберите вариант, в котором все прилагательные относительные:","options":["оловянный, немецкий, хрустальный","крупный, огненный, тёплый","оранжевый, светлый, урожайный","твёрдый, жёсткий, лисий","острый, маленький, железный"],"correct":0},{"id":142,"prompt":"Выберите наречия места:","options":["справа, наверху","утром, днём","неспроста, сдуру","поневоле, со зла","сгоряча, сослепу"],"correct":0},{"id":143,"prompt":"Выберите наречия времени:","options":["накануне, сейчас","слишком, еле-еле","недаром, спросонок","хорошо, быстро","набело, верхом"],"correct":0},{"id":144,"prompt":"В каком варианте существительное употреблено в родительном падеже?","options":["без усилий","в гостях","с интересом","природные катаклизмы","блаженному теплу"],"correct":0},{"id":145,"prompt":"Выберите правильный вариант постановки предлогов в предложении: Каких только животных и птиц не встретишь … горах, … равнинах и … пустынях!","options":["в, на, в","на, на, на","в, в, в","на, на, в","за, в, в"],"correct":0},{"id":146,"prompt":"Выберите правильный вариант: Имя прилагательное –","options":["это часть речи, обозначающая признак предмета","это часть речи, которая обозначает предмет","это особая форма глагола, которая обозначает признак предмета по действию","это часть речи, которая не называет предмет, а лишь указывает на него","это часть речи, которая обозначает действие предмета"],"correct":0},{"id":147,"prompt":"Имена прилагательные зависят от имен существительных и согласуются с ними","options":["в роде, числе и падеже","в роде, числе, наклонении","в числе, разряде","в роде, склонении","в числе, спряжении"],"correct":0},{"id":148,"prompt":"В каком варианте все глаголы совершенного вида (отвечают на вопрос что сделать?):","options":["позавтракать, написать, переехать","обедать, читать, верить","работать, спать, купить","сделать, сказать, читать","победить, писать, говорить"],"correct":0},{"id":149,"prompt":"Укажите вариант, в котором все имена существительные собственные (названия единичных объектов):","options":["Балхаш, Тенгиз, Алаколь, Маркаколь.","столица, Астана, республика","Родина, горы, озера, реки","Барс, архар, беркут, орел","леса, пустыни, степи, равнины"],"correct":0},{"id":150,"prompt":"Укажите вариант, в котором все имена существительные нарицательные (называют предметы, которые не является единичными):","options":["Родина, горы, озера, реки","Барс, архар, беркут, Кокшетау","Леса, Алатау, степи, равнины","Балхаш, Тенгиз, Алаколь, Маркаколь","столица, Астана, республика"],"correct":0},{"id":151,"prompt":"Выберите правильный вариант: … учусь ... университете.","options":["Я, в","Мы, в","Я, на","Ты, в","Они, на"],"correct":0},{"id":152,"prompt":"Выберите правильный вариант: … каком факультете … учишься?","options":["На, ты","На, вы","В, ты","В, я","На, он"],"correct":0},{"id":153,"prompt":"Выберите пословицу про получение знаний:","options":["Повторение – мать учения.","Любишь кататься, люби и саночки возить.","Дело мастера боится.","Без труда не вытащишь и рыбку из пруда.","Делу время, а потехе час."],"correct":0},{"id":154,"prompt":"Выберите правильный вариант: Они учатся в университете. Они …","options":["студенты","школьники","абитуриенты","преподаватели","ученые"],"correct":0},{"id":155,"prompt":"Выберите правильный вариант: Артур, я знаю, … ты мечтал стать ... .","options":["что, врачом","когда, учителем","чтобы, летчиком","поэтому, дизайнером","потому что, юристом"],"correct":0},{"id":156,"prompt":"Выберите правильный вариант: Я учусь в Кокшетауском…… имени Ш. Уалиханова.","options":["университете","институте","колледже","техникуме","лицее"],"correct":0},{"id":157,"prompt":"Какого падежа требует предлог «о» в оборотах «думать о», «мечтать о», «рассказывать о», «читать о»?","options":["Предложный","Родительный","Дательный","Именительный","Творительный"],"correct":0,"note":"Предложный падеж нужен в обороте с «о». У этих глаголов бывают и другие конструкции."},{"id":158,"prompt":"Укажите глагол несовершенного вида (что делать?)","options":["думать","рассказать","прочитать","прилететь","поговорить"],"correct":0},{"id":159,"prompt":"Выберите правильный вариант: Все знают значение этой пословицы — она значит, что первая попытка в новом деле выходит неудачной.","options":["Первый блин – комом.","Дело мастера боится.","Семь раз отмерь, один раз отрежь.","Хорошую речь хорошо и слушать.","Тихие воды глубоки."],"correct":0},{"id":160,"prompt":"Выберите правильный вариант: Кто одевает людей в красивые платья, кто шьёт нам наряды?","options":["швея","врач","актриса","балерина","повар"],"correct":0},{"id":161,"prompt":"Выберите правильный вариант: Кто пишет сказки, рассказы и басни?","options":["писатель","ученый","повар","мастер","официант"],"correct":0},{"id":162,"prompt":"Выберите пословицу о труде:","options":["Без труда не вытащишь и рыбку из пруда","Ученье – свет, а неученье – тьма","Земля родная – колыбель золотая","Был бы лес, соловьи прилетят","Осенью и воробей богат"],"correct":0},{"id":163,"prompt":"Укажите род существительного «профессия»","options":["женский","мужской","средний","общий","рода нет, так как слово употреблено во множественном числе"],"correct":0},{"id":164,"prompt":"Укажите, о чём говорится в тексте: В Казахстане насчитывается 7 рек, протяженность которых составляет более 1000 километров, 12 рек протяженностью более 500 километров и 7 тысяч рек, протяженность которых превышает 10 километровую отметку. К самым длинным рекам в Казахстане относятся Иртыш, Ишим, Урал, Сырдарья, Тобол, Или, Чу.","options":["о реках","о степях","о пустынях","о полупустынях","о лесах"],"correct":0,"note":"В формулировке исправлена опечатка «в тесте» на «в тексте»."},{"id":165,"prompt":"Укажите, о чём говорится в тексте: На обширной территории Казахской степи можно встретить все разновидности степной растительности. Весной вся природа Казахстана представляет собой, в том числе и степь, яркую, красочную картину цветущих тюльпанов, ирисов и маков.","options":["о степи","о реках","о пустынях","о лесах","о морях"],"correct":0,"note":"В формулировке исправлена опечатка «в тесте» на «в тексте»."},{"id":166,"prompt":"Укажите, о чём говорится в тексте: Расположена полупустыня в Казахстане от Северного Прикаспия и Подуральского плато, через южный Тургай до подножия Алтая и Тарбагатая. Растительность полупустыни – это в основном полынь и солянки.","options":["о полупустыне","о реках","о лесах","о пустынях","о степях"],"correct":0,"note":"В формулировке исправлена опечатка «в тесте» на «в тексте»."},{"id":167,"prompt":"Укажите, о чём говорится в тексте: Лес Казахстана находится в основном в горах Алтая и Тянь-Шаня. Хотя лесных массивов в Казахстане мало, они уникальны, так как лишь в казахстанских лесах произрастают такие редкие виды деревьев и кустарников, как джузгун, астрагал, береза киргизская, яблоня Линчевского, боярышник закаспийский, груша Вавилова и многие другие.","options":["о лесах","о морях","о пустынях","о степях","о полупустыне"],"correct":0,"note":"В формулировке исправлена опечатка «в тесте» на «в тексте»."},{"id":168,"prompt":"Укажите, о чём говорится в тексте: В Казахстане насчитывается более 40 тысяч озер, большинство из них расположены на Прикаспийской и Туранской низменностях, Западно-Сибирской равнине и в низкогорьях Сарыарки. Озера встречаются практически во всех природных зонах.","options":["об озёрах","о морях","о степях","о лесах","о пустынях"],"correct":0,"note":"В формулировке исправлена опечатка «в тесте» на «в тексте»."},{"id":169,"prompt":"Выберите правильную форму существительного «область»: Река Иртыш протекает по нескольким … Казахстана.","options":["областям","области","область","областей","областями"],"correct":0,"note":"Форма «по двум областям» проверяет дательный падеж. Число областей в исходном тексте убрано из вопроса."},{"id":170,"prompt":"Выберите правильный вариант: Природа Казахстана настолько разнообразна, … может представлять интерес … любой группы людей.","options":["что, для","чтобы, для","для, к","по, в","с, для"],"correct":0},{"id":171,"prompt":"Выберите правильный вариант: Любители …могут посетить запад Казахстана.","options":["моря","море","морем","морей","морю"],"correct":0},{"id":172,"prompt":"Выберите правильный вариант: Это … море.","options":["моё","моя","мой","твой","твоя"],"correct":0},{"id":173,"prompt":"Выберите правильный вариант: Однако … несметные богатства веками были неведомы для мира.","options":["эти","эта","это","этот","этим"],"correct":0},{"id":174,"prompt":"Выберите правильный вариант: Природа Казахстана … удивлять даже самых бывалых путешественников.","options":["умеет","умеют","умеете","умею","умеешь"],"correct":0},{"id":175,"prompt":"Выберите правильный вариант: Климат в пустынной зоне отличается жарким летом и холодной малоснежной … .","options":["зимой","зима","зиме","зим","зимы"],"correct":0},{"id":176,"prompt":"Выберите правильный вариант: Любители моря могут посетить запад Казахстана, … расположено Каспийское море.","options":["где","что","чтобы","поэтому","которое"],"correct":0},{"id":177,"prompt":"Выберите правильный вариант: В то же время поэтическое наследие нашего народа содержит немало живописных и словесных (чего?) … .","options":["полотен","полотно","полотном","полотне","полотна"],"correct":0},{"id":178,"prompt":"Выберите правильный вариант: Озеро Балхаш удивительно тем, что имеет разный состав …","options":["воды","вода","воде","водой","воду"],"correct":0},{"id":179,"prompt":"Выберите правильный вариант: Это … горы, в которых в основном произрастает береза.","options":["невысокие","невысоких","невысокими","невысокой","невысокая"],"correct":0},{"id":180,"prompt":"Выберите правильный вариант: По-особому благосклонна Природа-мать … казахской земле.","options":["к","в","с","по","для"],"correct":0},{"id":181,"prompt":"Выберите правильный вариант: Я хочу быть…….","options":["учителем","учитель","об учителе","учителя","учителю"],"correct":0},{"id":182,"prompt":"Выберите правильный вариант: Моя профессия очень…..","options":["интересная","хороший","новое","современный","любимое"],"correct":0},{"id":183,"prompt":"Выберите правильный вариант: Возникновение…. .","options":["профессии","профессия","профессией","профессию","профессиях"],"correct":0},{"id":184,"prompt":"Выберите правильный вариант: Выбирать…..","options":["профессию","профессий","профессия","профессией","профессиями"],"correct":0},{"id":185,"prompt":"Выберите правильный вариант: «Профессия» с латинского языка переводится как","options":["объявляю своим делом","объявляю свои делом","объявляю своё делом","объявляю своя делом","объявляю своему делом"],"correct":0},{"id":186,"prompt":"Основным занятием казахов являлось..…","options":["скотоводство","пчеловодство","собирательство","рыболовство","охота"],"correct":0},{"id":187,"prompt":"Выберите правильный вариант: Наставник – это …","options":["учитель","врач","кузнец","рыбак","охотник"],"correct":0},{"id":188,"prompt":"Дополните фразу о любимой работе: Человек должен получать … от своей профессии и делать свою работу с … .","options":["удовольствие, желанием","деньги, усилием","опыт, учителем","радость, друзьями","выгоду, опасением"],"correct":0,"note":"Несколько исходных пар были грамматически возможны. Уточнено значение: речь о том, что работа нравится и её хочется делать."},{"id":189,"prompt":"Выберите вариант, в котором перечислены профессии:","options":["журналист, фармацевт, дизайнер, юрист","стол, кресло, комод, кровать","дом, театр, детский сад, больница","яблоко, апельсин, виноград, слива","молоток, ключ, гвозди, пила"],"correct":0},{"id":190,"prompt":"Какой падеж нужен в оборотах «быть … (студент)», «работать … (врач)», «заниматься … (спорт)», «становиться … (специалист)», «являться … (участник)»?","options":["Творительный","Родительный","Дательный","Винительный","Предложный"],"correct":0,"note":"Указаны обороты, в которых эти глаголы требуют творительного падежа."},{"id":191,"prompt":"Прочитайте текст и выберите наиболее точную тему: Можно ли прожить без путешествий? Наверное, можно, но очень сложно. Миллионы людей путешествуют по миру ради развлечения. Путешествия расширяют кругозор, делают человека более доброжелательным и открытым. Совершать путешествия можно различными способами. Вы сможете путешествовать самолетом, автобусом, железной дорогой или на собственной машине.","options":["о путешествиях","о транспорте","о хобби","о туризме","о характере"],"correct":0,"note":"Ответ «о путешествиях» точнее всего передаёт главную тему."},{"id":192,"prompt":"Выберите правильный вариант: Если говорить … мне, то я просто … ума от путешествий по морю.","options":["обо, без","обо, от","о, из","про, к","из, без"],"correct":0},{"id":193,"prompt":"Выберите правильный вариант ответа собеседнику:\n- Я слышала, что скоро у тебя будут экзамены. Это так?","options":["- Да, совершенно верно!","-О, я провела свой последний отпуск там.","-Все в порядке, спасибо.","-Нет. Я совсем не люблю ходить в библиотеки!","-Давай же! Мы хорошо проведем время вместе!"],"correct":0},{"id":194,"prompt":"Выберите вариант, в котором информация соответствует содержанию текста: Если говорить обо мне, то я просто без ума от путешествий по морю. Я считаю, что такое путешествие дает массу незабываемых эмоций и впечатлений. Если вы отправляетесь в открытое море паромом, то у вас появляется прекрасная возможность увидеть глубину моря, чистоту воды и живых морских обитателей во всей красе. К тому же предоставляется неплохая возможность поплавать в чистой воде. Тем не менее, я не очень люблю медуз и стараюсь в любом случае избегать их.","options":["я люблю путешествовать","я очень люблю медуз","я не люблю долгие путешествия","я люблю летать на самолёте","я не умею плавать"],"correct":0},{"id":195,"prompt":"Выберите правильный вариант: Плюс ко всему, благодаря личному автомобилю, можно увидеть те места, … не предусмотрены автобусными турами.","options":["которые","который","которая","которое","котором"],"correct":0},{"id":196,"prompt":"Выберите правильный вариант: Перед посадкой на самолет … должны зарегистрироваться в аэропорту.","options":["вы","ты","я","он","она"],"correct":0},{"id":197,"prompt":"Выберите правильный вариант: В мире много круизных компаний, и каждая из них может … качественное обслуживание.","options":["обеспечить","отдать","придать","изменить","скрыть"],"correct":0},{"id":198,"prompt":"Выберите правильный вариант: Во время круиза пассажиры живут в комфортабельных … .","options":["каютах","каюты","каюта","кают","каютами"],"correct":0},{"id":199,"prompt":"Выберите строку синонимов:","options":["летать, парить","летать, идти","дорого, дёшево","быстро, медленно","отпуск, работа"],"correct":0},{"id":200,"prompt":"Выберите строку антонимов:","options":["море, суша","путешествие, странствие","пассажир, путешественник","талон, билет","мир, вселенная"],"correct":0},{"id":201,"prompt":"Укажите строку, в которой представлены существительные женского рода:","options":["вещь, сумочка, скорость","корабль, место, перелёт","путешествие, самолёт, круиз","комфорт, скорость, пояс","оплата, багаж, тариф"],"correct":0},{"id":202,"prompt":"Укажите строку, в которой представлены существительные среднего рода:","options":["путешествие, место, время","корабль, круиз, пассажир","аэропорт, багаж, билет","салон, вещь, портфель","магазин, мир, глаз"],"correct":0},{"id":203,"prompt":"Укажите строку, в которой представлены существительные мужского рода:","options":["пассажир, талон, мир","путешествие, чудо, море","каюта, бассейн, круиз","автомобиль, развлечение, дорога","паром, вода, маршрут"],"correct":0},{"id":204,"prompt":"Выберите подходящее прилагательное: Всё же любой вид путешествий принесет человеку только пользу и множество … воспоминаний.","options":["весёлых","синих","железных","открытых","абсолютных"],"correct":0},{"id":205,"prompt":"Выберите правильный вариант: Еще одно неудобство – это сбой биоритмов в связи с …. через несколько часовых поясов.","options":["перелётом","перелёт","перелёта","перелёте","перелёты"],"correct":0},{"id":206,"prompt":"Выберите возвратное местоимение в нужной форме: Вы можете взять с … в салон некоторые личные вещи.","options":["собой","себе","себя","ты","тобой"],"correct":0,"note":"«С собой» означает, что пассажир берёт вещи при себе."},{"id":207,"prompt":"В каком из предложений говорится о путешествии на самолёте?","options":["Без сомнения, самолет – самое удобное и комфортное средство передвижения.","Круиз обещает массу приключений.","Я знаю чудесное место на берегу моря","Помимо путешествий на суднах, я не прочь отправиться в поездку на автомобиле.","Когда ты сам за рулем, то можешь выбирать любой маршрут."],"correct":0},{"id":208,"prompt":"Выберите строку с правильным ударением:","options":["биле́т, пля́жи, поса́дка","про́дажа, аэ́ропорт, а́втомобиль","место́, пу́тешествие, приключе́ние","обслу́живание, отды́х, па́луба","до́кументы, би́лет, бага́ж"],"correct":0},{"id":209,"prompt":"Укажите строку с прилагательными, соответствующими вопросу «Какая?»:","options":["интересная, приятная, длительная","короткий, длинный, забавная","тихое, незабываемый, редкий","спокойное, хороший, новая","низкая, громкий, светлый"],"correct":0},{"id":210,"prompt":"Укажите строку в которой верно согласовано существительное с прилагательным:","options":["раннее утро","первый сессия","холодное погода","зимние дорога","золотая кольцо"],"correct":0},{"id":211,"prompt":"Выберите необходимый глагол движения: Мой брат иногда … на работу на такси.","options":["ездит","ходит","летит","бежит","плывёт"],"correct":0},{"id":212,"prompt":"Выберите верное определение лексического значения слова ТРАНСПОРТ:","options":["Отрасль народного хозяйства, обслуживающая различные виды и участки перевозок и имеющая в своем распоряжении все виды перевозочных средств.","Гимнастический прибор, состоящий из круглого стального бруска, укрепленного в горизонтальном положении на стойках","Ряд стратегических действий, проводимых в период наступательных или оборонительных боев","Совокупность слов какого-либо языка, диалекта или речи отдельного человека; словарный состав чего-либо, кого-либо","Совокупность достижений человеческого общества в производственной, общественной и духовной жизни."],"correct":0},{"id":213,"prompt":"Выберите правильный вариант ответа на вопрос: Откуда приехала Алма?","options":["Алма приехала из города.","Алма отчислилась из университета.","Алма уехала в город.","Алма ушла в школу.","Алма улетела в Алматы."],"correct":0},{"id":214,"prompt":"Выберите правильный вариант: Мы часто ходим … кино.","options":["в","на","по","из","над"],"correct":0},{"id":215,"prompt":"Выберите правильный вариант: Сейчас … еду в университет","options":["я","он","ты","она","вы"],"correct":0},{"id":216,"prompt":"Выберите правильный вариант: … он приехал?","options":["Откуда","Что","Чтобы","Для","При"],"correct":0},{"id":217,"prompt":"Продолжите высказывание: «Устают, изнемогают не только от того, что много работают, …».","options":["а от того, что плохо работают","так это выбор профессии","кто сам выбирает свое дело","потому что труд – это отец удовольствия","которые любят и умеют работать"],"correct":0},{"id":218,"prompt":"Продолжите высказывание: «Важно подчеркнуть, что в речевом этикете …».","options":["передается социальная информация о говорящем и его адресате","называют бескультурное поведение человека","нужно вести себя в той или иной обстановке","об отношениях равенства / неравенства по возрасту","составляет правила вступления в коммуникацию"],"correct":0},{"id":219,"prompt":"Выберите наречия образа действия:","options":["быстро, скучно","впятеро, очень","наперекор, слева","вверху, ночью","светло, специально"],"correct":0,"note":"«Специально» выражает цель. «Быстро» и «скучно» могут обозначать образ действия."},{"id":220,"prompt":"Выберите вариант, в котором существительное употреблено во множественном числе","options":["японцы","казахстанец","швед","итальянец","француз"],"correct":0},{"id":221,"prompt":"Выберите правильный вариант: Отдают предпочтение активному … .","options":["отдыху","отдых","отдыха","отдыхом","отдыхе"],"correct":0},{"id":222,"prompt":"Выберите правильный вариант: Столицей Японии … город Токио.","options":["является","являлись","являлась","являлось","являются"],"correct":0},{"id":223,"prompt":"Укажите вариант, который содержит одушевленное имя существительное:","options":["император Дзимму","билетик на концерт","денежный обмен","продолжительность","на берегу моря"],"correct":0},{"id":224,"prompt":"Выберите словосочетание, в котором прилагательное стоит в женском роде:","options":["чайная церемония","тихоокеанский остров","буддийский храм","офисные клерки","крабовое мясо"],"correct":0},{"id":225,"prompt":"Выберите словосочетание, в котором существительное стоит в мужском роде:","options":["буддийский храм","крабовое мясо","прекрасная сакура","императорская семья","апельсиновое мороженое"],"correct":0},{"id":226,"prompt":"Выберите правильный вариант: Театр, музыка, литература, эстрада – это … виды искусства.","options":["временные","временный","временная","временное","временность"],"correct":0},{"id":227,"prompt":"Выберите форму местоимения «мой»: Посещать галереи и выставки — … любимое занятие.","options":["моё","мой","свои","моя","своё"],"correct":0,"note":"Говорящий сообщает о своём любимом занятии. Без контекста возможны разные способы построить эту фразу."},{"id":228,"prompt":"Выберите правильный вариант: Это Самал. ... любит играть в шахматы и смотреть фильмы.","options":["Она","Он","Оно","О ней","Они"],"correct":0},{"id":229,"prompt":"Выберите правильный вариант: Бестолковый отдых … хуже работы.","options":["утомляет","утомлять","утомила","утомило","утомили"],"correct":0},{"id":230,"prompt":"Выберите правильный вопрос к предложению: Марат мой однокурсник.","options":["Марат чей однокурсник?","Марат чья однокурсник?","Марат чьё однокурсник?","Марат чьи однокурсник?","Марат чью однокурсник?"],"correct":0},{"id":231,"prompt":"Выберите правильный вариант: У … была своя история.","options":["него","его","её","нём","их"],"correct":0},{"id":232,"prompt":"Выберите правильный вариант: Наивысшие оценки … пляжи.","options":["получили","получить","получила","получились","получило"],"correct":0},{"id":233,"prompt":"Выберите правильный вариант: Среди европейцев особо … Прага.","options":["популярна","популярен","популярны","популярный","популярно"],"correct":0},{"id":234,"prompt":"Выберите правильный вариант: Мы познакомились с … .","options":["моей соседкой","моя соседка","моей соседка","моя соседкой","мой соседкой"],"correct":0},{"id":235,"prompt":"Выберите правильный вариант окончаний: Страна, где в тени небоскреб… скрываются старинн… деревянн… храм… .","options":["-ов, -ые, -ые, -ы","-ов, -ые, -ый,-ы","-ов, -ые, -ый, -а","-ов, -ые, -ые, -и","-ов, -ые, -ые, -а"],"correct":0},{"id":236,"prompt":"Определите род существительных в предложении: Маршрут лежал через Токио.","options":["м.р., м.р.","м.р., ср.р.","ср.р., ср.р.","ср.р., м.р.","м.р., ж.р."],"correct":0,"note":"«Маршрут» — мужского рода. Несклоняемое название «Токио» согласуется с родовым словом «город»."},{"id":237,"prompt":"Укажите вариант, который содержит местоимения из предложения: Театр, музыка, литература, эстрада – временные виды искусства, они меняются на протяжении времени, пока ими наслаждается зритель.","options":["они, ими","виды, они","пока, ими","на, они","виды, ими"],"correct":0},{"id":238,"prompt":"Определите падеж выделенного существительного: В доме нет ни одного ЖИТЕЛЯ.","options":["родительный падеж","именительный падеж","творительный падеж","предложный падеж","дательный падеж"],"correct":0,"note":"Вне контекста «жителя» может стоять и в винительном падеже: «вижу жителя». Добавлен контекст для родительного."},{"id":239,"prompt":"Выберите правильный вариант: Я люблю заниматься … .","options":["спортом","спорту","спорте","спорт","спорта"],"correct":0},{"id":240,"prompt":"Выберите правильный вариант: Продолжительность отпуска в Словении составляет 36 календарных … .","options":["дней","дни","днях","днями","день"],"correct":0},{"id":241,"prompt":"Выберите правильный вариант: Большой популярностью … туристические центры на побережье моря.","options":["пользуются","пользуется","пользуетесь","пользоваться","пользуемся"],"correct":0},{"id":242,"prompt":"Определите вид глагола в словосочетании РАЗГУЛИВАЮТ ПО УЛИЦАМ:","options":["несовершенный","совершенный","настоящий","прошедший","будущий"],"correct":0},{"id":243,"prompt":"Восстановите предложение. Поставьте имя существительное в нужную форму: Эта поездка стала переломным … в моей жизни.","options":["моментом","момент","моменте","момента","моменту"],"correct":0},{"id":244,"prompt":"Полигимния – муза священных гимнов. Определите падеж слова СВЯЩЕННЫЙ в данном предложении:","options":["Р.п.","И.п.","П.п.","Т.п.","Д.п."],"correct":0},{"id":245,"prompt":"Мифы Древней Греции рассказывают нам о 9-ти музах. Определите падеж существительного МУЗА в данном предложении:","options":["П.п","И.п.","Р.п.","В.п","Т.п."],"correct":0},{"id":246,"prompt":"Восстановите глаголы в предложении: Марат … мне историю о нём, а я … ему легенду о городе.","options":["рассказал, рассказала","рассказала, рассказала","рассказал, рассказали","рассказали, рассказала","рассказало, рассказала"],"correct":0},{"id":247,"prompt":"Укажите вопросительное предложение (знаки препинания в конце предложений не расставлены):","options":["Сколько сюжетов дала история музыке","Каллиопа – муза эпической поэзии","Трое из муз посвятили себя музыке","Свойство всех искусств отражает разумность и гармонию самой природы","Искусства родственны между собой"],"correct":0},{"id":248,"prompt":"Выберите форму местоимения первого лица: Вы пойдёте … на экскурсию?","options":["со мной","собой","с тобой","с моей","мной"],"correct":0,"note":"В исходной фразе также могло подойти «с тобой». Уточнено нужное лицо."},{"id":249,"prompt":"В каком варианте существительное употреблено в родительном падеже:","options":["общественного бала","доступные маскарады","конной езде","цирковом искусстве","театральному представлению"],"correct":0},{"id":250,"prompt":"Выберите высказывание о музыке:","options":["Каждая нота, каждый аккорд неповторимы.","История – наука, но история – это память человечества.","Весь мир – театр. В нём женщины, мужчины – все актеры.","Клоун – это человек-детство.","Единственный царь и владыка сцены – талантливый артист."],"correct":0},{"id":251,"prompt":"Восстановите сообщение: Я хочу пригласить … на день рождения.","options":["тебя","ты","тебе","твой","тобой"],"correct":0},{"id":252,"prompt":"Продолжите высказывание: Поняла, что смогу выжить в любой стране и что улыбка – …","options":["универсальный ключ к любому человеку.","одно из рекомендуемых мест для наблюдения за цветением сакуры.","страна контрастов.","офисные клерки, которые ходят в солидных костюмах и резиновых кроксах.","страна, где в тени небоскребов скрываются старинные деревянные храмы."],"correct":0},{"id":253,"prompt":"Какое слово в следующем предложении является местоимением: Мне очень повезло увидеть императорскую семью?","options":["мне","очень","семью","повезло","императорскую"],"correct":0},{"id":254,"prompt":"Кому принадлежит высказывание «Досуг без духовных занятий – гибель для человека»?","options":["А. Шопенгауэр","Н. Чернышевский","Ф. Ницше","Ф. Достоевский","О. Бальзак"],"correct":0,"note":"Ожидаемая атрибуция по вариантам задания. Первоисточник цитаты не установлен."},{"id":255,"prompt":"Кому принадлежит высказывание «Характер человека больше всего показывается в том, какой вид отдыха легче и приятнее для него»?","options":["Н. Чернышевский","Ф. Ницше","Ф. Достоевский","О. Бальзак","А.Шопенгауэр"],"correct":0,"note":"Ожидаемая атрибуция по вариантам задания. Первоисточник цитаты не установлен."},{"id":256,"prompt":"Поставьте окончания в словах: Казахстан богат сво… как стар… традициями, так и нов…, приобретенн… за годы независимости.","options":["-ими, -ыми, -ыми, -ыми","-ыми, -ыми, -ыми, -ыми","-ими, -ыми, -ыми, -ими","-ими, -ыми, -ими, -ыми","-еми, -ыми, -ыми, -ыми"],"correct":0},{"id":257,"prompt":"Привет, Марат! Я хочу пригласить … на мой день рождения в субботу!","options":["тебя","меня","ты","их","себя"],"correct":0},{"id":258,"prompt":"В … семье очень любят отмечать праздник Наурыз.","options":["моей","моём","мне","меня","моих"],"correct":0},{"id":259,"prompt":"Определите время глагола: В Казахстане широко отмечают как государственные, так и религиозные праздники.","options":["настоящее время","прошедшее время","будущее время","неопределенное время","инфинитив"],"correct":0},{"id":260,"prompt":"В каком наречии пропущена буква О?","options":["вправ….","издавн….","докрасн…..","справ….","издалек…"],"correct":0},{"id":261,"prompt":"Укажите, какое слово является обстоятельством в предложении: Основными религиями в Казахстане являются ислам и христианство.","options":["в Казахстане","религиями","ислам","являются","христианство"],"correct":0},{"id":262,"prompt":"Укажите подлежащее в предложении: В Казахстане ислам и христианство считаются равноправными.","options":["ислам и христианство","считаются","в Казахстане","ислам","христианство"],"correct":0},{"id":263,"prompt":"Найдите в предложении глагол первого спряжения: В Казахстане официально отмечают самый значимый в христианстве день – Рождество Христово.","options":["отмечают","Рождество","официально","самый","день"],"correct":0},{"id":264,"prompt":"Укажите способ выражения логико-смысловых отношений в данном предложении: В настоящее время все чаще встречаются смешанные браки.","options":["временные отношения","объектные отношения","атрибутивные отношения","пространственные отношения","целевые отношения"],"correct":0},{"id":265,"prompt":"Определите разряд прилагательного НАЦИОНАЛЬНЫЙ:","options":["относительное","качественное","притяжательное","личное","меры и степени"],"correct":0},{"id":266,"prompt":"Выберите правильный вариант: Национальные праздники Казахстана … особое историческое значение.","options":["имеют","выполняют","делают","играют","занимают"],"correct":0},{"id":267,"prompt":"Укажите подлежащее и существительное, которое составляет смысловой центр сказуемого: Республика Казахстан — наиболее стабильное государство среди стран Центральной Азии.","options":["Республика Казахстан – государство","Стабильное государство","Государство Центральной Азии","Республика Казахстан – стабильное государство","В предложении нет подлежащего"],"correct":0,"note":"В исходном задании два варианта выделяли часть именного сказуемого. Уточнено, что требуется базовая пара из подлежащего и существительного."},{"id":268,"prompt":"В каком наречии пропущена буква А?","options":["сначал…","влев…","вправ…","назл…","задолг…"],"correct":0},{"id":269,"prompt":"Выберите прилагательное в простой форме превосходной степени: Важнейшими мусульманскими праздниками считаются Рамазан, Ураза-айт и, пожалуй, наиболее значимый в исламе праздник – Курбан-айт.","options":["важнейшими","значимый","мусульманский","считаются","пожалуй"],"correct":0,"note":"В предложении также есть составная форма «наиболее значимый». Уточнено, что ищем простую форму."},{"id":270,"prompt":"Укажите однородные члены предложения: Важнейшими мусульманскими праздниками считаются Рамазан, Ураза-айт и Курбан-айт.","options":["Рамазан, Ураза-айт, Курбан-айт","важнейшими мусульманскими","мусульманскими праздниками","праздниками считаются","важнейшими праздниками"],"correct":0},{"id":271,"prompt":"Найдите наречие и укажите его разряд: Рождество ежегодно празднуется 7 января.","options":["ежегодно (наречие времени)","Рождество (наречие образа и способа действия)","празднуется (наречие цели)","ежегодно (наречие меры и степени качества)","7 января (наречие времени)"],"correct":0},{"id":272,"prompt":"Найдите глагол первого спряжения:","options":["выбирать","клеить","дышать","лечить","терпеть"],"correct":0},{"id":273,"prompt":"Вставьте существительное среднего рода: Казахстан — … в Центральной Азии.","options":["государство","страна","город","местность","положение"],"correct":0,"note":"В исходном предложении утверждалась уникальность Казахстана. Вопрос проверяет выбор слова «государство» и не требует оценки этого утверждения."},{"id":274,"prompt":"Найдите грамматическую основу предложения: В веселых конкурсах и играх принимают участие представители всех национальностей.","options":["представители принимают участие","в веселых конкурсах","в конкурсах и играх","представители всех национальностей","принимают"],"correct":0,"note":"Из ответа убрано зависимое уточнение «всех национальностей»."},{"id":275,"prompt":"Название какого города переводится с казахского как «Синяя гора»?","options":["Кокшетау","Темиртау","Актау","Алматы","Семей"],"correct":0,"note":"«Көкшетау» переводится как «синяя гора». Необязательное толкование «вся в зелени» убрано."},{"id":276,"prompt":"Найдите правильный вариант:","options":["лучше","лучьше","лудше","лутше","лутче"],"correct":0},{"id":277,"prompt":"Что означает слово СУВЕРЕННЫЙ?","options":["независимый","религиозный","памятный","большой","народный"],"correct":0,"note":"Исправлена опечатка в слове «суверенный»."},{"id":278,"prompt":"Выберите правильный вариант: … земля – край песен и легенд.","options":["Кокшетауская","Кокшетау","Кокшетауские","Кокшетауских","Кокшетаускими"],"correct":0},{"id":279,"prompt":"Определите падеж выделенных слов: Кочевали здесь в давние времена КАЗАХИ, облюбовали эти ГОРЫ, поставили ЮРТЫ.","options":["И.п., В.п., В.п.","И.п., И.п., И.п.","В.п., В.п., И.п.","И.п., Р.п., В.п.","В.п., Д.п., Р.п."],"correct":0},{"id":280,"prompt":"Выберите правильный вариант: Высится в городе Кокшетау памятник Шокану Уалиханову – выдающемуся … ученому, просветителю.","options":["казахскому","русскому","турецкому","киргизскому","монгольскому"],"correct":0},{"id":281,"prompt":"ОКЖЕТПЕС, СПЯЩИЙ БОГАТЫРЬ, СФИНКС. Эти слова являются:","options":["именами собственными","нарицательными существительными","одушевленными существительными","глаголами","наречиями"],"correct":0},{"id":282,"prompt":"Кочевали ЗДЕСЬ в давние времена казахи. Выделенное слово является:","options":["местоименным наречием","существительным","глаголом","местоимением","прилагательным"],"correct":0},{"id":283,"prompt":"А тот утес назвали Окжетпес, что в переводе с казахского означает:","options":["«Стрела не долетит»","«Пуля не долетит»","«Нас не догонят»","«Орел не долетит»","«Птица не долетит»"],"correct":0},{"id":284,"prompt":"Укажите синоним к выделенному слову: Следуя обычаю, необходимо большую часть мяса скота, принесенного в жертву, раздать МАЛОИМУЩИМ.","options":["бедным","богатым","умным","известным","старым"],"correct":0},{"id":285,"prompt":"Кто автор этих строк: «Перед человечеством сегодня стоят три глобальные задачи: это защита мира, защита духовности и защита природы. Все они – главные условия нашего дальнейшего существования».","options":["Н.Назарбаев","К. Токаев","Абай","Ы. Алтынсарин","К. Сатпаев"],"correct":0,"note":"Ожидаемая атрибуция по вариантам задания. Первоисточник цитаты не установлен."},{"id":286,"prompt":"Определите разряд наречий ИДЕАЛЬНО, ГАРМОНИЧНО, БЕРЕЖНО:","options":["образа действия","места","цели","времени","причины"],"correct":0},{"id":287,"prompt":"Поставьте знак препинания в конце предложения: Стоит задуматься, а что же мы делаем в ответ","options":["?","!",".",",",":"],"correct":0},{"id":288,"prompt":"Выберите правильный вариант: Природа постоянно заботится о … .","options":["человечестве","человечество","человечеством","человечеству","человечества"],"correct":0},{"id":289,"prompt":"Аллах разбросал щедрой рукой изумрудные луга, покрытые цветами, ключи со студеной водой и весело журчащие ручьи. Какое слово в предложении означает «зеленые»?","options":["изумрудные","щедрой","студеной","журчащие","весело"],"correct":0},{"id":290,"prompt":"Определите вид глаголов ПЕРЕВОДИТСЯ, ГОВОРЯТ, ИМЕЮТ, ЗАНИМАЛИСЬ:","options":["несовершенный вид","совершенный вид","неопределенный вид","определенный вид","разноспрягаемые"],"correct":0},{"id":291,"prompt":"Определите вид глаголов РАСКИНУЛСЯ, СТАЛА, СЫГРАЛО, ПРОСЛАВИЛИ:","options":["совершенный вид","несовершенный вид","неопределенный вид","определенный вид","разноспрягаемые"],"correct":0},{"id":292,"prompt":"К какому жанру относится изречение «Где родился, там и пригодился»?","options":["пословица","легенда","цитата","загадка","песнь"],"correct":0,"note":"Это пословица: законченное изречение с обобщением. В исходных вариантах подходящего термина не было."},{"id":293,"prompt":"Если вглядеться в природу, то, что нас окружает, создано ИДЕАЛЬНО И ГАРМОНИЧНО. Выделенные слова являются:","options":["наречиями","прилагательными","глаголами","существительными","местоимениями"],"correct":0},{"id":294,"prompt":"Укажите спряжение глагола ЗАБОТИТСЯ:","options":["II спряжение","III спряжение","I спряжение","разноспрягаемый глагол","глагол не спрягается"],"correct":0},{"id":295,"prompt":"МЫ живем в идеальных и благодатных природных условиях, и заботится об этом матушка-природа. Выделенное слово является:","options":["местоимением 1 лица множественного числа","местоимением 2 лица множественного числа","местоимением 1 лица единственного числа","существительным множественного числа","существительным единственного числа"],"correct":0},{"id":296,"prompt":"Выберите правильную форму родительного падежа единственного числа данных существительных БЕЗРАБОТИЦА, НАСЕЛЕНИЕ, ПРОЦЕСС:","options":["безработицы, населения, процесса","безработицу, население, процесс","безработицей, населением, процессом","безработице, населению, процессу","о безработице, о населении, о процессе"],"correct":0},{"id":297,"prompt":"Найдите предложение с однородными членами.","options":["Город Кокшетау – симфония из старинных монументов, скверов, музеев, театров.","Недаром географы называют здешние пейзажи «Казахской Швейцарией».","История этого города уходит вглубь веков.","Кокшетау расположен в северной части Казахстана.","В 1824 году на месте будущего Кокшетау появилась казачья станица Кокчетав."],"correct":0},{"id":298,"prompt":"Какие вопросы не являются падежными?","options":["Куда? Откуда?","Кто? Что?","Кого? Чего?","Кем? Чем?","Кому? Чему?"],"correct":0},{"id":299,"prompt":"Закончите предложение: «Предлоги ОТ, ДЛЯ, ИЗ, БЕЗ употребляются только в …».","options":["родительном падеже","дательном падеже","именительном падеже","творительном падеже","предложном падеже"],"correct":0},{"id":300,"prompt":"В каком падеже обычно стоит существительное, которое является подлежащим?","options":["именительного падежа","дательного падежа","винительного падежа","творительного падежа","предложного падежа"],"correct":0,"note":"Именительный падеж — типичная форма подлежащего, выраженного существительным. Уточнён вопрос."},{"id":301,"prompt":"В каком варианте существительное употреблено в творительном падеже?","options":["доволен оценкой","несу книгу","идет по тропинке","рад встрече","вижу лес"],"correct":0},{"id":302,"prompt":"Найдите имя существительное в родительном падеже:","options":["книг","полотенце","ножами","о школе","красотой"],"correct":0},{"id":303,"prompt":"Поставьте существительные в скобках в родительный падеж: До этого … (место), добираться двое … (сутки).","options":["места, суток","места, сутками","месту, суток","местом, сутками","месте, сутках"],"correct":0},{"id":304,"prompt":"Какое окончание имеют существительные мужского и среднего рода единственного числа в дательном падеже?","options":["-у, -ю","-о, -е","-а, -я","-ом, -ем","-ами, -ями"],"correct":0},{"id":305,"prompt":"С каким падежом употребляются предлоги К, ПО, БЛАГОДАРЯ?","options":["дательным падежом","родительным падежом","винительным падежом","творительным падежом","предложным падежом"],"correct":0},{"id":306,"prompt":"Выберите правильный вариант: Он увидел … .","options":["товарищей","товарищам","товарищу","о товарищах","товарищами"],"correct":0},{"id":307,"prompt":"Выберите правильный вариант: Дом стоит около… .","options":["поля","полями","поле","о полях","полю"],"correct":0},{"id":308,"prompt":"Выберите вариант, который отвечает на вопросы «что положил?» и «куда положил?»: Он положил … .","options":["книгу на стол","книг на столе","о книге на столе","книга на столе","книгу со стола"],"correct":0,"note":"Контекст указывает направление действия."},{"id":309,"prompt":"Выберите правильный вариант: Раз … месяц он получает письма.","options":["в","на","за","через","про"],"correct":0},{"id":310,"prompt":"Выберите правильный вариант: Они довольны … .","options":["жизнью","в жизни","к жизни","жизнь","жизням"],"correct":0},{"id":311,"prompt":"Выберите правильный вариант: За … виднеется река.","options":["горой","горы","гору","о горах","горе"],"correct":0},{"id":312,"prompt":"Выберите правильный вариант: Он делал заметки на … тетради.","options":["полях","полей","полям","полями","поля"],"correct":0},{"id":313,"prompt":"Выберите правильный вариант: Студенты приехали … середине сентября.","options":["в","на","при","с","перед"],"correct":0},{"id":314,"prompt":"Выберите правильный вариант: Декан рассказал … курсах русского языка.","options":["о","у","при","с","перед"],"correct":0},{"id":315,"prompt":"Определите род, число и падеж имен прилагательных ПОЛЯРНОЙ, МЕХОВОЙ: В своей полярной меховой одежде он выглядел весьма живописно.","options":["ж.р, ед.ч, п.п","ж.р., ед.ч., д.п","ж.р., ед.ч., в.п","мн.ч, п.п","ср.р., ед.ч., п.п"],"correct":0},{"id":316,"prompt":"Найдите имя прилагательное в сравнительной степени:","options":["сильнее","сильно","силен","сильный","сильные"],"correct":0},{"id":317,"prompt":"Выберите правильный вариант: Это упражнение … , чем нам сначала показалось.","options":["труднее","трудный","трудно","трудное","трудная"],"correct":0},{"id":318,"prompt":"Выберите правильный вариант: Эта книга …, чем предыдущая.","options":["интереснее","интересен","интереснейший","интересно","интересное"],"correct":0,"note":"Чтобы отличить сравнительную степень от других форм, в предложение добавлен объект сравнения."},{"id":319,"prompt":"Выберите правильный вариант: Черешня – … ягода.","options":["ранняя","раньше","ранний","ранее","рано"],"correct":0},{"id":320,"prompt":"Выберите правильный вариант: Они говорили с … журналистом, написавшим эту статью в газете.","options":["самим","самого","самому","самом","о самом"],"correct":0},{"id":321,"prompt":"Выберите правильный вариант: Они могут сделать это … .","options":["сами","самих","самому","самим","о самом"],"correct":0},{"id":322,"prompt":"Выберите правильный вариант: Президент обратился ко … гражданам страны.","options":["всем","все","всех","всю","во всем"],"correct":0},{"id":323,"prompt":"Выберите правильный вариант: Она спрашивала … о результатах экзамена.","options":["каждого","каждому","каждый","каждым","о каждом"],"correct":0},{"id":324,"prompt":"Выберите правильный вариант: В … многоэтажном доме есть лифт.","options":["любом","любого","любой","любым","любых"],"correct":0},{"id":325,"prompt":"Выберите строку синонимов:","options":["идти, двигаться","хвалить, ругать","впереди, сзади","далёкий, близкий","утро, вечер"],"correct":0},{"id":326,"prompt":"Выберите строку антонимов:","options":["громкий, тихий","медленно, не торопясь","бежать, мчаться","битва, сражение","ломать, разрушать"],"correct":0},{"id":327,"prompt":"Выберите правильный вариант: Мы каждое лето ездим … машине … дедушке в аул.","options":["на, к","в, в","на, за","на, с","по, к"],"correct":0},{"id":328,"prompt":"Выберите правильный вариант: … передвижения по земле, воде, воздуху, для перевозки пассажиров и грузов служит транспорт.","options":["Для","При","По","За","С"],"correct":0},{"id":329,"prompt":"Выберите правильный вариант: Мы едем туда на … , а … мы идём пешком.","options":["автобусе, домой","автобус, дома","автобусом, доме","автобусе, дому","автобуса, домой"],"correct":0},{"id":330,"prompt":"Укажите вариант, в котором словосочетание построено по схеме: глагол движения + предлог + винительный падеж","options":["поехать на вокзал","выйти из автобуса","отойти от машины","сойти с поезда","выйти с концерта"],"correct":0},{"id":331,"prompt":"Выберите правильный вариант: Каждая машина имеет определенный цвет и … специальным оборудованием.","options":["оснащена","имеет","снимет","придаёт","даёт"],"correct":0},{"id":332,"prompt":"Выберите ряд слов, относящийся к теме «Музеи, выставки»:","options":["экспозиция, выставка, экскурсия, артефакт","дождь, тепло, метель, ветер","цветы, листопад, ручьи, осадки","отпуск, учёба, каток, уборка","сарафан, пальто, шаль, костюм"],"correct":0},{"id":333,"prompt":"Выберите правильный вариант: Всё, что хранится в стенах …, сохранилось в неизменном … .","options":["музея, виде","музее, вид","музей, виде","музеем, виде","музея, видом"],"correct":0},{"id":334,"prompt":"Укажите вариант, в котором словосочетание построено по схеме: глагол движения + предлог + винительный падеж","options":["приехал в столицу","пришёл из университета","учил химию","любил школу","увидел в самолёте"],"correct":0},{"id":335,"prompt":"Выберите строку синонимов:","options":["автограф, подпись","история, современность","автограф, копия","общество, индивид","уникальный, типичный"],"correct":0},{"id":336,"prompt":"Выберите правильный вариант: Пойти … музей","options":["в","на","у","по","с"],"correct":0},{"id":337,"prompt":"Укажите глагол прошедшего времени:","options":["хотели","сидит","ненавидеть","слышит","смотрю"],"correct":0},{"id":338,"prompt":"Выберите правильный вариант: Я хотел сходить на … .","options":["выставку","выставке","выставкой","выставки","выставка"],"correct":0},{"id":339,"prompt":"Выберите правильный вариант ответа собеседнику:\n- Успею ли до шести вечера всё осмотреть?","options":["Вряд ли. Музей состоит из нескольких залов.","Я с удовольствием буду вашим гидом по одному из главных музеев страны.","Нет, я сразу приехал на Площадь Независимости.","Ну, конечно, я узнал родную юрту!","Нет, я не могу больше ни на что смотреть."],"correct":0},{"id":340,"prompt":"Укажите вариант, в котором словосочетание построено по схеме: глагол движения + предлог + родительный падеж","options":["пришёл из университета","приехал в столицу","поехал на вокзал","учил по истории","пройдем в зал"],"correct":0},{"id":341,"prompt":"Прочитайте текст, определите его тему: Дорогие друзья! Если вы приехали в Астану, не забудьте посетить Музей Первого Президента Республики Казахстан, который находится в его бывшей резиденции. Здесь представлены уникальные архивные документы и научные труды, коллекции подарков и книги, награды и другие предметы, которые имеют непосредственное отношение к истории современного Казахстана и раскрывают истории государства и общества, описывают деятельность Первого Президента страны.","options":["о Музее Первого Президента Республики Казахстан","о Государственной Третьяковской галерее","о Казахстане","о Первом Президенте Республики Казахстан","о музее Героя Советского Союза Малика Габдуллина"],"correct":0},{"id":342,"prompt":"Подставьте местоимение и предлог для нейтрального письменного текста: Айгуль записалась на экскурсию. … согласилась, потому что хотела как можно больше узнать … городе.","options":["Она, о","Он, о","Она, у","Он, в","Она, из"],"correct":0,"note":"«О городе» и «про город» грамматически возможны. Уточнён нейтральный стиль и добавлен контекст."},{"id":343,"prompt":"Выберите правильный вариант: Похвально, что знакомство со столицей Вы хотите начать с посещения нашего … .","options":["музея","музей","музею","музеем","музее"],"correct":0},{"id":344,"prompt":"Выберите подходящее имя прилагательное: Я даже не думал, что эта древняя находка произведет на меня такое … впечатление.","options":["сильное","древнее","крепкое","вкусное","красивое"],"correct":0},{"id":345,"prompt":"Выберите правильный вариант: Постараюсь … в столицу на поезде в следующие выходные.","options":["приехать","прийти","уйти","отойти","посмотреть"],"correct":0,"note":"Чтобы различить «прийти» и «приехать», указан вид транспорта."},{"id":346,"prompt":"Выберите правильный вариант: Простите, а в каком году открылся … музей?","options":["этот","эта","это","эти","этих"],"correct":0},{"id":347,"prompt":"Выберите правильный вариант: Правительство приняло постановление о создании Национального музея Республики Казахстан … июля 2013 года.","options":["второго","второй","вторую","вторым","вторых"],"correct":0},{"id":348,"prompt":"Выберите правильный вариант: Дело в том, … средства на строительство сооружения были предоставлены акционерным обществом «ҚазМұнайГаз».","options":["что","когда","потому","поэтому","чтобы"],"correct":0},{"id":349,"prompt":"Выберите правильный вариант: Выйдя … общежития, я встретил на крыльце … сокурсницу Айгуль.","options":["из, свою","с, свой","от, свою","из, своей","из, твой"],"correct":0},{"id":350,"prompt":"Выберите правильный вариант: … интерес вызывают книги, … были подарены главе государства с автографами.","options":["большой, которые","большой, которая","большая, которые","большую, которые","большой, которое"],"correct":0},{"id":351,"prompt":"Выберите предлог со значением пересечения: Мы летим с одного берега на другой … море.","options":["через","под","над","около","из"],"correct":0,"note":"Добавлен контекст перелёта с одного берега на другой."},{"id":352,"prompt":"Выберите правильный вариант: … Кокшетау надвигаются аномальные морозы.","options":["на","из","к","у","через"],"correct":0},{"id":353,"prompt":"Выберите правильный вариант: Туристы плывут … корабле.","options":["на","из","с","около","сверху"],"correct":0},{"id":354,"prompt":"Выберите правильный вариант: Спортсмены катаются … лыжах.","options":["на","у","обо","из","под"],"correct":0},{"id":355,"prompt":"Выберите правильный вариант: Он много ездит … машине.","options":["на","у","из","об","к"],"correct":0},{"id":356,"prompt":"Выберите правильный вариант: Это … девушка.","options":["рыжая","рыжий","рыжее","рыжие","рыжую"],"correct":0},{"id":357,"prompt":"Выберите правильный вариант: В углу сидел парень с … глазами.","options":["голубыми","голубые","голубой","голубая","голубое"],"correct":0},{"id":358,"prompt":"Выберите правильный вариант: Это кофе. Он …","options":["чёрный","чёрное","чёрная","чёрные","чёрного"],"correct":0},{"id":359,"prompt":"Выберите правильный вариант: Семья … в этом большом доме.","options":["живёт","живут","живу","живёте","живёшь"],"correct":0},{"id":360,"prompt":"Выберите правильный вариант: В следующем году я … в Италии.","options":["буду жить","будешь жить","будет жить","будут жить","будем жить"],"correct":0},{"id":361,"prompt":"Выберите правильный вариант: Два года назад мы … в Кокшетау.","options":["жили","живу","жила","жил","живёт"],"correct":0},{"id":362,"prompt":"Выберите правильный вариант: Студенты … в кафе.","options":["идут","идём","идёшь","идёте","иду"],"correct":0},{"id":363,"prompt":"Выберите правильный вариант: Завтра мы … в кинотеатр.","options":["пойдём","пошли","пойдёте","пойду","пойдёт"],"correct":0},{"id":364,"prompt":"Выберите правильный вариант: Я … в университет на автобусе.","options":["еду","едет","едешь","едем","едут"],"correct":0},{"id":365,"prompt":"Выберите правильный вариант: Зимой часто … снег.","options":["идёт","едет","льёт","ходит","бежит"],"correct":0},{"id":366,"prompt":"Прочитайте текст, определите его тему: Амирхан и Самат гуляли по городу. Они были в парке. Там они качались на качелях, ходили в зоопарк. И только после обеда усталые и довольные вернулись домой.","options":["В городе","В кино","В магазине","В кафе","На площади"],"correct":0},{"id":367,"prompt":"Выберите правильный вариант: В столовую купили… столы.","options":["новые","новый","новая","новое","новыми"],"correct":0},{"id":368,"prompt":"Выберите правильный вариант: Я устала, у меня жажда. Я … пить.","options":["хочу","хочешь","хочет","хотим","хотите"],"correct":0},{"id":369,"prompt":"Выберите правильный вариант: В детстве я … стать врачом.","options":["хотел","хочет","будет хотеть","хочу","хотят"],"correct":0},{"id":370,"prompt":"Выберите группу слов, которые характеризуют театр:","options":["актёр, пьеса, драма","юбка, стол, дерево","яблоко, апельсин, молоко","бумага, тетрадь, ручка","кино, фильм, попкорн"],"correct":0},{"id":371,"prompt":"Прочитайте текст, определите его тему: В кинотеатре залы рассчитаны на 430 посадочных мест. Первый способен вместить 330 человек, второй – 100. Если более детально охарактеризовать «Алем Синема» в Кокшетау, то про него можно сказать следующее: уютная обстановка создана за счет продуманного размещения и аппаратуры, и мебели. Между рядами кресел оставлено большое пространство и по нему удобно ходить, а, вход и выход расположены так, что по окончанию сеанса, даже если все зрители разам окажутся возле них, не будет образовываться «затор».","options":["В кинотеатре","На стадионе","В ресторане","В супермаркете","На почте"],"correct":0},{"id":372,"prompt":"Выберите правильный вариант: У меня … и … подруга.","options":["весёлая, умная","весёлый, умный","весёлого, умного","весёлое, умное","весёлые, умные"],"correct":0},{"id":373,"prompt":"Выберите правильный вариант: … это город?","options":["Чей","Чья","Чьё","Чьи","Чего"],"correct":0,"note":"После пропуска знак вопроса нужен только в конце предложения."},{"id":374,"prompt":"Найдите глагол совершенного вида:","options":["прошел","шел","работал","делал","отвечал"],"correct":0},{"id":375,"prompt":"В каком предложении есть глагол несовершенного вида?","options":["Весь день я читал этот роман.","За день я прочитал почти весь роман.","За год он напечатал почти всю диссертацию","Сегодня занятия начнутся на час позже.","Она приготовила доклад за две недели."],"correct":0},{"id":376,"prompt":"Найдите глагол несовершенного вида:","options":["писать","приоткрыть","вернуть","сохранить","сообщить"],"correct":0},{"id":377,"prompt":"Укажите предложение, в котором есть глагол совершенного вида:","options":["Этот фильм я увидела впервые.","Целый год аспирант печатал диссертацию.","Семья часто отдыхает вместе.","Обычно ребенок одевается довольно быстро.","Я видела много зарубежных фильмов."],"correct":0},{"id":378,"prompt":"Найдите глагол несовершенного вида:","options":["заниматься","добиться","войти","приблизить","встретить"],"correct":0},{"id":379,"prompt":"Выберите союз, который вводит причину: Студенты успешно сдали экзамены, … много занимались.","options":["потому что","когда","пока","если","хотя"],"correct":0,"note":"«Пока» и «когда» могут обозначать время, но здесь требуется причина."},{"id":380,"prompt":"Выберите правильный вариант: … он просыпается, родители готовят для него завтрак.","options":["Когда","Так как","Потому что","Что","С тем что"],"correct":0},{"id":381,"prompt":"Выберите правильный вариант: …у меня было много свободного времени, я бы давно закончил работу.","options":["Если бы","Так что","Потому что","Поэтому","Благодаря"],"correct":0},{"id":382,"prompt":"Выберите правильный вариант: В лесу он громко крикнул, … друг услышал его.","options":["чтобы","если","потому что","из-за того что","благодаря"],"correct":0},{"id":383,"prompt":"Выберите правильный вариант: Коллеги расставили столы так, … было удобно экзаменующимся.","options":["чтобы","если бы","потому что","из-за того что","благодаря"],"correct":0},{"id":384,"prompt":"Выберите правильный вариант: Сестра надеялась, … брат отдохнет.","options":["что","если бы","потому что","из-за того что","благодаря"],"correct":0},{"id":385,"prompt":"Укажите падеж существительного ФАНТАЗИЮ:","options":["винительный падеж","именительный падеж","предложный падеж","творительный падеж","родительный падеж"],"correct":0},{"id":386,"prompt":"Укажите падеж существительного (НЕТ) ПЛОЩАДИ:","options":["родительный падеж","именительный падеж","предложный падеж","творительный падеж","винительный падеж"],"correct":0},{"id":387,"prompt":"Укажите падеж существительного МЕГАПОЛИСОМ:","options":["творительный падеж","родительный падеж","именительный падеж","предложный падеж","винительный падеж"],"correct":0},{"id":388,"prompt":"Укажите падеж существительного ЗДАНИЮ:","options":["дательный падеж","родительный падеж","именительный падеж","предложный падеж","винительный падеж"],"correct":0},{"id":389,"prompt":"Укажите падеж существительного НАСАЖДЕНИЕМ:","options":["творительный падеж","дательный падеж","родительный падеж","предложный падеж","винительный падеж"],"correct":0},{"id":390,"prompt":"Какое окончание будет у существительного ФАНТАЗИЯ в винительном падеже?","options":["-ю","-а","-и","-й","-ей"],"correct":0},{"id":391,"prompt":"Какое окончание будет у существительного ФАНТАЗИЯ в творительном падеже?","options":["-ей","-ю","-а","-и","-ий"],"correct":0},{"id":392,"prompt":"Какое окончание будет у существительного ФАНТАЗИЯ в предложном падеже?","options":["-и","-ей","-ю","-а","-й"],"correct":0},{"id":393,"prompt":"Какое окончание будет у словосочетания БОЛЬШАЯ ПЛОЩАДЬ в предложном падеже?","options":["-ой -и","-ой -ю","-ая","-ую","-ие -и"],"correct":0},{"id":394,"prompt":"Какое окончание будет у словосочетания ОГРОМНЫЙ МЕГАПОЛИС в творительном падеже?","options":["-ым -ом","-ый -с","-го -а","-ом -е","-ые -ы"],"correct":0},{"id":395,"prompt":"Какое окончание будет у словосочетания ЗЕЛЕНОЕ НАСАЖДЕНИЕ в творительном падеже?","options":["-ым -ем","-ое -е","-го -я","-ом -и","-ые -я"],"correct":0},{"id":396,"prompt":"Какое окончание будет у словосочетания АДМИНИСТРАТИВНОЕ ЗДАНИЕ в родительном падеже?","options":["-ого -я","-ое -е","-ым -ем","-ом -и","-ые -я"],"correct":0},{"id":397,"prompt":"Выберите правильный вариант: Как р…зультат – намече…ые пр…нципиальные моменты, которые становятся неот…емлемой частью любого совреме…ого проекта гор…да будущего.","options":["е, нн, и, ъ, нн, о","е, нн, и, ь, нн, о","е, н, и, ъ, нн, о","е, нн, и, ъ, н, о","е, н, и, ь, н, о"],"correct":0},{"id":398,"prompt":"Выберите правильный вариант: Это з…бота об экологи… и простоте передвижения, эк…номия пр…странства и стремление к в…ртикальной застройке.","options":["а, и, о, о, е","а, е, о, а, и","о, е, а, о, е","о, и, о, а, е","а, е, о, о, и"],"correct":0},{"id":399,"prompt":"Укажите строку, в которой все глаголы совершенного вида:","options":["списать, увидел, выпишу, прочитаешь, нарисуют.","писать, читает, видишь, свистеть, запеть.","танцевал, рисуют, работал, учится.","говорил, списывать, отдыхаешь, поет.","умывается, борются, купались, здороваюсь."],"correct":0},{"id":400,"prompt":"Укажите ряд с именами существительными в дательном падеже:","options":["солнцу, дедушке, ночи","книгу, лету, папа","дочери, матерью, об отце","парта, партой, парту","сумки, солнца, дороги"],"correct":0},{"id":401,"prompt":"Укажите ряд с именами существительными в родительном падеже:","options":["сумки, солнца, дороги","книгу, лету, папа","солнцу, дедушке, ночи","дочери, матерью, об отце","парта, партой, парту"],"correct":0},{"id":402,"prompt":"Укажите ряд с именами существительными в винительном падеже:","options":["папу, дочь, гения","книгу, лету, папа","солнцу, дедушке, ночи","дочери, матерью, об отце","сумки, солнца, дороги"],"correct":0},{"id":403,"prompt":"Укажите ряд с глаголами совершенного вида:","options":["напишу, отправлю","пишу, рисую","читаю, считаю","пою, гадаю","отвечаю, лечу"],"correct":0},{"id":404,"prompt":"Укажите ряд с глаголами несовершенного вида.","options":["пишу, рисую","напишу, отправлю","прочитаю, посчитаю","спою, разгадаю","сыграю, отыграюсь"],"correct":0},{"id":405,"prompt":"Укажите ряд с глаголами совершенного вида:","options":["отмечу, ответит","вижу, дышу","ненавидит, красит","танцую, отгадывает","отвечаю, лечу"],"correct":0},{"id":406,"prompt":"Укажите ряд с глаголами несовершенного вида:","options":["ем, ест","передам, отнесу","позвоню, напечатаю","вышлю, отгадаю","сфотографирует, распечатает"],"correct":0},{"id":407,"prompt":"Найдите глагол в предложении и определите его вид: Необходимо отметить неравномерность загрузки транспортных путей.","options":["совершенный вид","несовершенный вид","не имеет вида","нет правильного ответа","все ответы верны"],"correct":0},{"id":408,"prompt":"Найдите глаголы и определите вид: В частности, граждане имеют право отчуждать, передавать наследникам и т.д.","options":["несовершенный вид, несовершенный вид, несовершенный вид","совершенный вид, несовершенный вид, совершенный вид","несовершенный вид, несовершенный вид, совершенный вид","совершенный вид, несовершенный вид, несовершенный вид","совершенный вид, совершенный вид, совершенный вид"],"correct":0},{"id":409,"prompt":"Найдите глаголы и определите вид: Неразвитость дорог местного значения сдерживает трудовую мобильность граждан, а также определяет доступность населению жизненно важных услуг.","options":["несовершенный вид, несовершенный вид","совершенный вид, несовершенный вид","несовершенный вид, совершенный вид","совершенный вид, совершенный вид","нет правильного ответа"],"correct":0},{"id":410,"prompt":"Найдите глагол и определите вид: На нынешнем этапе решения жилищной проблемы наметились как положительные, так и отрицательные тенденции.","options":["совершенный вид","несовершенный вид","не имеет вида","нет правильного ответа","все ответы верны"],"correct":0},{"id":411,"prompt":"Определите вид глагола МНОЖИТСЯ:","options":["несовершенный вид","совершенный вид","не имеет вида","нет правильного ответа","все ответы верны"],"correct":0},{"id":412,"prompt":"Определите падеж выделенного слова: В процессе развития человеческой ЦИВИЛИЗАЦИИ города становились средой жизнедеятельности всё возрастающего числа людей.","options":["родительный падеж","винительный падеж","именительный падеж","предложный падеж","творительный падеж"],"correct":0},{"id":413,"prompt":"Определите род выделенного слова: В процессе развития человеческой цивилизации города становились СРЕДОЙ жизнедеятельности всё возрастающего числа людей.","options":["женский род","мужской род","средний род","существительное общего рода","нет рода"],"correct":0},{"id":414,"prompt":"Определите род выделенного слова: СОСТОЯНИЕ городской экосистемы зависит от географического положения, ситуации в районе и активности населения.","options":["средний род","женский род","мужской род","существительное общего рода","рода нет"],"correct":0},{"id":415,"prompt":"Определите падеж выделенных слов: Одна из трагедий городов в том, что, будучи высшим ДОСТИЖЕНИЕМ ЦИВИЛИЗАЦИИ, они становятся не только неудобными, но в значительной степени опасными для жизни.","options":["творительный падеж, родительный падеж","винительный падеж, именительный падеж","именительный падеж, предложный падеж","предложный падеж, именительный падеж","творительный падеж, именительный падеж"],"correct":0},{"id":416,"prompt":"Определите синтаксическую роль выделенного слова: В городах наблюдается тенденция ухудшения в них условий ЖИЗНИ.","options":["дополнение","подлежащее","обстоятельство","сказуемое","несогласованное определение"],"correct":4,"note":"В сочетании «условия жизни» слово «жизни» характеризует условия: условия какие? жизненные. Это несогласованное определение."},{"id":417,"prompt":"Определите падеж выделенных слов: Экологическое НЕБЛАГОПОЛУЧИЕ ГОРОДОВ стало острейшей глобальной проблемой.","options":["именительный падеж, родительный падеж","винительный падеж, именительный падеж","именительный падеж, предложный падеж","предложный падеж, именительный падеж","творительный падеж, именительный падеж"],"correct":0},{"id":418,"prompt":"Выберите правильный вариант: Экологическое неблагополучие городов стало острейшей глобальной … .","options":["проблемой","проблема","проблемами","проблеме","проблему"],"correct":0},{"id":419,"prompt":"Определите род выделенного слова: Природная среда влияет на создание ОБЛИКА городской среды.","options":["мужской род","средний род","женский род","существительное общего рода","нет рода"],"correct":0},{"id":420,"prompt":"Определите род и падеж выделенного слова: Природная среда в городе во многом определяет его ПРИВЛЕКАТЕЛЬНОСТЬ.","options":["женский род, в.п.","средний род, в.п.","мужской род, в.п.","женский род, и.п.","средний род, и.п."],"correct":0},{"id":421,"prompt":"Выберите правильный вариант: Ещё одна … городского населения – это его «старение».","options":["особенность","особенности","особенностью","особенностями","особенностях"],"correct":0},{"id":422,"prompt":"На какие вопросы отвечает слово ПОЕЗД в предложениях: Пассажиры ждут поезд. Мы приехали в Кокшетау на поезде?","options":["что? на чём?","кто? когда?","что? чему?","что? чего?","что? на ком?"],"correct":0,"note":"Во втором предложении форма предложного падежа употребляется с предлогом «на»."},{"id":423,"prompt":"Закончите предложение: Железнодорожный вокзал «Нұрлы жол» представляет собой …","options":["шестиэтажное здание","шестиэтажном здании","шестиэтажный здание","шестиэтажная здание","шестиэтажных зданий"],"correct":0},{"id":424,"prompt":"Какой из перечисленных билетов не относится к поездке на поезде?","options":["театральный","купейный","плацкартный","билет экономкласса","билет бизнес-класса"],"correct":0,"note":"Уточнено, что нужно выбрать билет, который не связан с поездом."},{"id":425,"prompt":"Закончите предложение: Я хочу забронировать плацкартный билет на … .","options":["поезд","самолет","автобус","такси","метро"],"correct":0,"note":"Плацкарт относится к поездке по железной дороге."},{"id":426,"prompt":"Железнодорожные ворота города должны производить впечатление не только своим внешним видом, но и функциональностью, высоким уровнем сервиса. О чем идет речь в данном предложении?","options":["железнодорожный вокзал","автовокзал","метро","арка на въезде в город","железная дорога"],"correct":0},{"id":427,"prompt":"Выберите правильный вариант: В крупных городах Казахстана есть международные … .","options":["аэропорты","аэропорт","аэропортом","аэропортам","аэропортах"],"correct":0},{"id":428,"prompt":"Выберите правильный вариант: Получите … талон на самолет.","options":["посадочный","посадочные","посадочная","посадочное","пересадочные"],"correct":0},{"id":429,"prompt":"Выберите правильный вариант: К надводным транспортным средствам не относятся …","options":["подводные лодки","подводная лодка","подводной лодке","подводными лодками","подводным лодкам"],"correct":0},{"id":430,"prompt":"С каким наименованием водного транспорта необходимо употреблять предлог В?","options":["подводная лодка","теплоход","яхта","катер","морской паром"],"correct":0},{"id":431,"prompt":"Синонимы к слову ТРАНСПОРТИРОВАТЬ. Найдите лишнее:","options":["переделывать","перевозить","довозить","доставлять","перетаскивать"],"correct":0},{"id":432,"prompt":"Выберите правильный вариант пропущенного слова в данном предложении: Для урбанизации характерен приток сельского населения в города в поисках лучших … жизни и работы.","options":["условий","условиями","условиям","условиях","условие"],"correct":0,"note":"Исправлен оборот «в поиске» на «в поисках»."},{"id":433,"prompt":"Выберите предложение с глаголом совершенного вида:","options":["Урбанизация привела к снижению физической активности и нездоровому питанию.","Расширение городов приводит к уничтожению природных территорий, животных и растений.","Страдает природа – страдают люди.","Природа дает людям лекарства, пищу, чистый воздух.","Урбанизация ограничивает доступ к этим ресурсам."],"correct":0},{"id":434,"prompt":"Определите падеж и число слова ПРОБЛЕМА в данном предложении: Загрязнение окружающей среды является, наверное, основной проблемой.","options":["Т.п., ед.ч.","И.п., ед.ч.","Р.п.,мн.ч.","В.п.,ед.ч.","Д.п., мн.ч."],"correct":0},{"id":435,"prompt":"Выберите предложение, в котором знаки препинания расставлены верно:","options":["Природа дает людям лекарства, пищу, чистый воздух.","Природа дает людям, лекарства, пищу, чистый воздух.","Природа, дает людям лекарства, пищу, чистый воздух.","Природа дает, людям лекарства, пищу, чистый воздух.","Природа дает, людям, лекарства, пищу, чистый воздух."],"correct":0},{"id":436,"prompt":"Определите в данном предложении грамматическую основу (подлежащее и сказуемое): Урбанизация приводит к снижению физической активности и нездоровому питанию.","options":["урбанизация приводит","приводит к снижению","физической активности","приводит к нездоровому питанию","снижению активности"],"correct":0},{"id":437,"prompt":"Вставьте пропущенную согласную в приставках данных слов: РА...МЕЩЕНИЕ, БЕ...РАБОТИЦА, БЕ...ОПАСНОСТЬ.","options":["- з, -з, -з","- с,- с, -с","- с, -з, -з","- с, -с, -з","- з,- з, -с"],"correct":0},{"id":438,"prompt":"Выберите правильный вариант пропущенного слова: Урбанизация приводит к … рабочих мест.","options":["дефициту","дефицита","дефицит","дефицитом","дефиците"],"correct":0},{"id":439,"prompt":"Определите род, падеж выделенного существительного в данном предложении: Высокий темп урбанизации влияет на рост ПРЕСТУПНОСТИ.","options":["ж.р., Р.п.","м.р., И.п.","м.р., В.п.","с.р., Д.п.","ж.р., Т.п."],"correct":0},{"id":440,"prompt":"Определите в данном предложении грамматическую основу (подлежащее + сказуемое): Такие города страдают от сильного загрязнения воздуха, массовой безработицы, переполненных трущоб.","options":["города страдают","такие города","массовой безработицы","страдают от загрязнения","переполненных трущоб"],"correct":0},{"id":441,"prompt":"В каком варианте существительное употреблено в дательном падеже?","options":["приводит к повреждению","серьезная угроза","исходит от промышленных предприятий","от сильного загрязнения","исторический процесс"],"correct":0},{"id":442,"prompt":"Определите род и число выделенного существительного в данном предложении: Это серьезная УГРОЗА для здоровья.","options":["ж.р.,ед.ч.","м.р.,ед.ч.","с.р., ед.ч.","ж.р.,мн.ч.","м.р.,мн.ч."],"correct":0},{"id":443,"prompt":"Определите, каким членом предложения является слово ЛЮДЯМ в данном предложении: Природа дает ЛЮДЯМ лекарства, пищу, чистый воздух.","options":["дополнением","обстоятельством","подлежащим","сказуемым","определением"],"correct":0},{"id":444,"prompt":"Выберите правильный вариант пропущенного слова: Почтением и особым … была окружена в семье мать.","options":["уважением","уважение","уважает","уважения","уважающий"],"correct":0},{"id":445,"prompt":"Определите разряд местоимения в данном предложении: Однако, эгоизм, неспособность к диалогу – ЭТИ крайние проявления обособленности нового молодого поколения могут нанести удар по основам семейных ценностей.","options":["указательное","притяжательное","личное","вопросительное","отрицательное"],"correct":0},{"id":446,"prompt":"Определите падеж выделенного слова в данном предложении: Долг мужчины – заботиться О СЕМЬЕ, брать на себя самые сложные обязанности.","options":["П.п.","И.п.","Т.п.","Д.п.","В.п."],"correct":0},{"id":447,"prompt":"Выберите подходящий вариант: Я поеду домой весной в …","options":["мае","июне","феврале","октябре","декабре"],"correct":0},{"id":448,"prompt":"Выберите правильный вариант: Скажите, пожалуйста, профессор … ?","options":["здесь","туда","сюда","теперь","очень"],"correct":0},{"id":449,"prompt":"Выберите правильный вариант: Напишите, пожалуйста, … Вашего проживания.","options":["адрес","номер","дом","улицу","индекс"],"correct":0},{"id":450,"prompt":"Дополните вопрос о времени экскурсии: Скажите, … мы пойдём в музей?","options":["когда","куда","сюда","туда","откуда"],"correct":0,"note":"Уточнено, что нужен вопрос о времени."},{"id":451,"prompt":"Выберите относительное прилагательное:","options":["стеклянный балкон","лисья нора","свежий воздух","умный ребенок","медвежья лапа"],"correct":0},{"id":452,"prompt":"Выберите относительное прилагательное:","options":["исследовательская работа","орлиное гнездо","теплое молоко","красная роза","мамин блокнот"],"correct":0},{"id":453,"prompt":"Выберите относительное прилагательное:","options":["деревянный стол","темная улица","длинный канат","белый снег","папина рубашка"],"correct":0},{"id":454,"prompt":"В каком словосочетании употреблено качественное прилагательное:","options":["талантливый журналист","дедушкина книга","студенческий совет","утренняя пробежка","школьное расписание"],"correct":0,"note":"В исходном наборе «дружеский совет» допускает толкование через качество. Замена убирает этот спорный вариант."},{"id":455,"prompt":"В каком словосочетании употреблено притяжательное прилагательное:","options":["бабушкин дом","талантливый журналист","студенческий совет","утренняя пробежка","журнальный столик"],"correct":0},{"id":456,"prompt":"В каком словосочетании употреблено притяжательное прилагательное:","options":["папин рюкзак","талантливый журналист","студенческий пропуск","утренний завтрак","журнальный столик"],"correct":0},{"id":457,"prompt":"В каком словосочетании употреблено качественное прилагательное:","options":["слабая связь","университетский уровень","папин рюкзак","весенний день","домашняя еда"],"correct":0},{"id":458,"prompt":"В каком словосочетании употреблено качественное прилагательное:","options":["честный продавец","искусственный цветок","мамина сумка","сентябрьский день","музейный зал"],"correct":0,"note":"В исходном наборе «ветреный день» тоже содержит качественное прилагательное. Заменены варианты, допускающие неоднозначность."},{"id":459,"prompt":"В каком словосочетании употреблено качественное прилагательное:","options":["огромный город","отцовский совет","учительский стол","полярная ночь","домашние дела"],"correct":0},{"id":460,"prompt":"Какой грамматический признак есть только у качественных прилагательных?","options":["полная и краткая форма","род","число","вид","наклонение"],"correct":0},{"id":461,"prompt":"Какое из прилагательных является качественным?","options":["сильное","мамино","солнечное","клубничное","городской"],"correct":0},{"id":462,"prompt":"Какое из прилагательных является притяжательным?","options":["мамино","сильное","солнечное","клубничное","усталое"],"correct":0},{"id":463,"prompt":"Какое из прилагательных является относительным?","options":["прибрежный","холодный","медленный","тонкий","любимый"],"correct":0},{"id":464,"prompt":"Укажите существительное женского рода:","options":["столица","вокзал","музей","монумент","курорт"],"correct":0},{"id":465,"prompt":"Укажите существительное женского рода:","options":["страна","день","подарок","гости","тепло"],"correct":0},{"id":466,"prompt":"Укажите существительное мужского рода:","options":["стиль","подруга","сердце","сила","родина"],"correct":0},{"id":467,"prompt":"Отметьте вариант, в котором неверно написаны окончания имен прилагательных:","options":["летнем утром, в зимним пальто, осеннем днем.","вечерние новости, домашнее задание, дикое животное.","ранней осенью, зимний денек, домашние животные.","богатая история, лучший друг, шоколадное мороженое.","шумные соседи, веселый праздник, отличное настроение."],"correct":0},{"id":468,"prompt":"Имена прилагательные отвечают на вопросы:","options":["какой? какая? какое? какие?","кто? что?","что делает? что сделает?","где? когда?","кого? чего?"],"correct":0},{"id":469,"prompt":"Укажите существительное мужского рода:","options":["храм","площадь","ворота","башня","место"],"correct":0},{"id":470,"prompt":"Укажите существительное мужского рода:","options":["турист","радость","побережье","лицензия","Европа"],"correct":0},{"id":471,"prompt":"Выберите вариант с ошибкой:","options":["м. р. – скрипач, аккордеон, метель","ж. р. – вишня, земля, жизнь","ср. р. – горе, желание, подземелье","ед.число – мама, дочь, молодежь","мн.число – родители, дети, люди"],"correct":0},{"id":472,"prompt":"Сколько имен существительных женского рода среди перечисленных слов: РЕСПУБЛИКА, ЖИЗНЬ, ВЕЛОСИПЕД, ЯКОРЬ, ПОВЕРХНОСТЬ, ЯГОДА, АВТОМОБИЛЬ, НЕЖНОСТЬ","options":["5","2","3","4","1"],"correct":0},{"id":473,"prompt":"Укажите существительное среднего рода:","options":["путешествие","мотоцикл","велосипед","спорт","литература"],"correct":0},{"id":474,"prompt":"Укажите существительное среднего рода:","options":["искусство","философ","математик","религия","праздник"],"correct":0},{"id":475,"prompt":"Укажите существительное мужского рода:","options":["мегаполис","экология","загрязнение","пустыня","проблема"],"correct":0},{"id":476,"prompt":"Укажите прилагательное:","options":["географическое","растение","природа","начинать","очень"],"correct":0},{"id":477,"prompt":"Выберите правильный вариант: Я хочу … минеральную воду.","options":["купить","куплю","купил","покупаю","купил бы"],"correct":0},{"id":478,"prompt":"Выберите правильный вариант: В кинотеатре «Синема Алем» … климат-контроль.","options":["работает","работаю","работаешь","работаем","работают"],"correct":0},{"id":479,"prompt":"Выберите правильный вариант: Ты сегодня наденешь … костюм?","options":["стильный","стильное","стильная","о стильном","стильные"],"correct":0},{"id":480,"prompt":"Выберите правильный вариант: Письмо … на почту к вечеру.","options":["пришло","пришёл","пришла","пришли","перешло"],"correct":0,"note":"В исходном предложении неудачно расположены слова. Уточнён смысл: письмо доставили."},{"id":481,"prompt":"Выберите правильный вариант: У тебя завтра день рождения. Мы к тебе … .","options":["придём","иду","придёшь","придёте","придёт"],"correct":0},{"id":482,"prompt":"Выберите правильный вариант: Я вчера … купить ему подарок.","options":["хотела","хотеть","хотели","хотят","хочу"],"correct":0},{"id":483,"prompt":"Выберите правильный вариант: … новый телефон.","options":["У меня","У мне","У мой","У мной","У моего"],"correct":0},{"id":484,"prompt":"Выберите правильный вариант: Скоро будет работать … лагерь.","options":["летний","летнему","летняя","летнее","летние"],"correct":0},{"id":485,"prompt":"Выберите правильный вариант: Братья … на заводе.","options":["работают","работаю","работаешь","работаем","работать"],"correct":0},{"id":486,"prompt":"Выберите правильный вариант: Отличный костюм, но он очень …","options":["дорогой","дорогая","дорогое","дорогие","дорого"],"correct":0},{"id":487,"prompt":"Выберите правильный вариант: Скажите, пожалуйста, как можно … до набережной?","options":["доехать","доеду","доедем","доедете","доедут"],"correct":0},{"id":488,"prompt":"Выберите правильный вариант: Обычно я … в центральном парке.","options":["гуляю","гуляешь","гуляет","гуляем","гуляете"],"correct":0},{"id":489,"prompt":"Выберите правильный вариант: На каникулах Амирхан … в гости к брату.","options":["приехал","приехала","приехало","приехали","переехала"],"correct":0},{"id":490,"prompt":"Близким по смыслу к слову «скука» является слово:","options":["тоска","радость","веселье","боль","лёгкость"],"correct":0},{"id":491,"prompt":"Прочитайте объявление: «По газонам не ходить!» Для кого оно? Выберите правильный вариант:","options":["для посетителей парков","для покупателей магазина","для сотрудников банка","для студентов университета","для зрителей концерта"],"correct":0},{"id":492,"prompt":"Прочитайте объявление: «Хотите ослепительную улыбку – приходите к нам!?» Для кого оно? Выберите правильный вариант:","options":["для пациентов стоматолога","для покупателей магазина","для посетителей парков","для студентов университета","для зрителей концерта"],"correct":0},{"id":493,"prompt":"Прочитайте отрывок из разговора: «…Лучше отварить, а уж потом жарить…» О чём люди разговаривали?","options":["о еде","о спорте","о фильме","о празднике","об учёбе"],"correct":0},{"id":494,"prompt":"Прочитайте отрывок из разговора: «…Ни за что не хочет зачёт ставить…». О чём люди разговаривали?","options":["об учёбе","о зарплате","о спорте","о фильме","о лекарствах"],"correct":0},{"id":495,"prompt":"Прочитайте текст, укажите информацию, которая не соответствует его содержанию: Их зовут Тим и Антон. Тиму 12 лет. Он учится в 6 классе, но уже отлично говорит по-английски и владеет компьютером. Его любимый предмет в школе — биология. Родители Тима — современные молодые профессионалы, менеджер и психолог. У их друзей есть сын Антон. Дети тоже дружат. Мальчики мечтают вместе поехать учиться за границу, а потом вернуться работать на родину. Станет ли Тим программистом? Или, может быть, он будет биологом? Он ещё не знает. Пока он любит учиться, проводить время со своим другом и играть в компьютерные игры. Он надеется, что у него большое будущее.","options":["Тим и Антон братья","Тим любит биологию","Тим и Антон проводят время вместе","Тим любит учиться","Родители Тима – молодые профессионалы"],"correct":0},{"id":496,"prompt":"Прочитайте текст: «В Таиланде делают интересные ткани. Хорошо известны и ковры из этой страны. Лене больше нравятся спокойные, неяркие тона. Она купила две красивые скатерти. Когда приходят гости, все спрашивают у Лены, где можно купить такие необычные вещи».\nСлово «вещи» значит …","options":["скатерти","ткани","ковры","тона","страны"],"correct":0},{"id":497,"prompt":"Выберите правильный вариант: Студент идёт … библиотеку.","options":["в","на","под","из","над"],"correct":0},{"id":498,"prompt":"Выберите правильный вариант: Мы едем … стадион.","options":["на","в","с","у","об"],"correct":0},{"id":499,"prompt":"Ручка упала и оказалась на полу под столом. Вставьте предлог: Ручка упала … стол.","options":["под","над","из","обо","около"],"correct":0,"note":"Уточнено положение ручки после падения."},{"id":500,"prompt":"Выберите правильный вариант: Через дорогу … нашего банка находится библиотека.","options":["от","из","над","о","к"],"correct":0}]</script>
+  <script>(function runQuiz() {
+  'use strict';
+
+  const questions = JSON.parse(document.getElementById('question-data').textContent);
+  const questionById = new Map(questions.map(question => [question.id, question]));
+  const sectionNames = [
+    'Язык и общение', 'Семья, учёба и общество', 'Казахстан и культура речи',
+    'Образование, профессии и природа', 'Путешествия и досуг', 'Традиции и родной край',
+    'Грамматика и музеи', 'Город и грамматика', 'Транспорт и городская среда',
+    'Части речи и понимание текста',
+  ];
+  const sectionSize = 50;
+  const examTime = 30 * 60 * 1000;
+  const letters = 'АБВГД';
+  const sections = Array.from({ length: Math.ceil(questions.length / sectionSize) }, (_, index) => ({
+    name: sectionNames[index] || `Раздел ${index + 1}`,
+    ids: questions.slice(index * sectionSize, (index + 1) * sectionSize).map(question => question.id),
+  }));
+  const app = document.getElementById('app');
+  const dialog = document.getElementById('confirm-dialog');
+  const themeButton = document.getElementById('theme-button');
+  const storageKey = 'russian-b1-quiz:1';
+  const freshState = { theme: null, mode: 'practice', favorite: [], errors: [], mastered: [], best: {}, attempt: null, result: null };
+
+  let state = { ...freshState };
+  try {
+    const stored = localStorage.getItem(storageKey);
+    if (stored) state = { ...freshState, ...JSON.parse(stored) };
+  } catch {}
+  let storageWorks = true;
+  let view = 'home';
+  let filter = 'all';
+  let bankPage = 0;
+  let bankQuery = '';
+  let bankFavorites = false;
+  let navigatorOpen = false;
+  let dialogAction = null;
+
+  const numberText = new Intl.NumberFormat('ru');
+  const pluralRules = new Intl.PluralRules('ru');
+  const themePreference = matchMedia('(prefers-color-scheme: dark)');
+
+  function countText(count, words) {
+    return `${numberText.format(count)} ${words[pluralRules.select(count)] || words.many}`;
+  }
+
+  const questionCount = count => countText(count, { one: 'вопрос', few: 'вопроса', many: 'вопросов' });
+  const answerCount = count => countText(count, { one: 'ответ', few: 'ответа', many: 'ответов' });
+  const escape = value => String(value).replace(/[&<>"']/g, char => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
+  ));
+  const formatText = value => escape(value).replace(/\n/g, '<br>');
+  const percent = (part, total) => total ? Math.round(100 * part / total) : 0;
+  const hasAnswer = (attempt, id) => Object.hasOwn(attempt.answers, id);
+  const displayMode = mode => mode === 'exam' ? 'Экзамен' : 'Тренировка';
+  const setRow = (list, id, include) => include ? [...new Set([...list, id])] : list.filter(item => item !== id);
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      storageWorks = true;
+    } catch {
+      storageWorks = false;
+    }
+  }
+
+  function applyTheme() {
+    const dark = (state.theme || (themePreference.matches ? 'dark' : 'light')) === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#181824' : '#f3f2ee';
+    themeButton.textContent = dark ? '☀' : '☾';
+    themeButton.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+  }
+
+  function shuffle(values) {
+    const result = [...values];
+    for (let index = result.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [result[index], result[other]] = [result[other], result[index]];
+    }
+    return result;
+  }
+
+  function icon(symbol, extra = '') {
+    return `<span class="symbol ${extra}" aria-hidden="true">${symbol}</span>`;
+  }
+
+  function blockTitle(title, description) {
+    return `<div class="section-heading"><h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>`;
+  }
+
+  function bar(value, label) {
+    return `<progress value="${value}" max="100" aria-label="${label}">${value}%</progress>`;
+  }
+
+  function clockText(milliseconds, round = Math.floor) {
+    const seconds = Math.max(0, round(milliseconds / 1000));
+    return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  }
+
+  function modeButton(mode, label, detail) {
+    return `<button class="mode-button" data-action="mode" data-mode="${mode}" aria-pressed="${state.mode === mode}">
+      <strong>${label}</strong><small>${detail}</small>
+    </button>`;
+  }
+
+  function renderHome() {
+    const attempt = state.attempt;
+    return `<div class="shell dashboard">
+      <section class="hero" aria-labelledby="view-title">
+        <div class="hero-type" aria-hidden="true"><span>А</span><i></i><b>Б</b></div>
+        <div class="hero-content">
+          <p class="eyebrow">УРОВЕНЬ В1 · 1 СЕМЕСТР</p>
+          <h1 id="view-title">Русский язык</h1>
+          <p>Подготовься к экзамену в своём темпе. Выбирай раздел, тренируйся и возвращайся к сложным вопросам.</p>
+          <div class="hero-actions">
+            ${attempt
+              ? `<button class="button hero-primary" data-action="resume">Продолжить ${attempt.mode === 'exam' ? 'экзамен' : 'тренировку'}</button><span>${answerCount(Object.keys(attempt.answers).length)} из ${attempt.ids.length}</span>`
+              : `<button class="button hero-primary" data-action="start" data-set="random">Случайные 40 вопросов</button><span>${displayMode(state.mode)}</span>`}
+          </div>
+        </div>
+      </section>
+      <div class="overview">
+        <section class="panel mode-panel" aria-labelledby="mode-heading">
+          <h2 id="mode-heading">Режим прохождения</h2>
+          <div class="mode-controls" role="group" aria-label="Режим прохождения">
+            ${modeButton('practice', 'Тренировка', 'Проверка после ответа')}
+            ${modeButton('exam', 'Экзамен', '30 минут на попытку')}
+          </div>
+        </section>
+        <section class="panel progress-panel" aria-labelledby="progress-heading">
+          <h2 id="progress-heading">Твой прогресс</h2>
+          <p><strong>${state.mastered.length}</strong> из ${questions.length} решено верно</p>
+          ${bar(percent(state.mastered.length, questions.length), 'Доля вопросов с верным ответом')}
+        </section>
+      </div>
+      <section class="dashboard-section" aria-label="Разделы">
+        ${blockTitle('Разделы', 'Выбери набор вопросов из экзаменационного банка.')}
+        <div class="section-grid">
+          ${sections.map((section, index) => {
+            const label = `Раздел ${index + 1}`;
+            const best = state.best[`section-${index}`];
+            return `<button class="section-card panel" data-action="start" data-set="section-${index}"
+                            aria-label="${label}. ${escape(section.name)}">
+              <span class="section-card-top"><span>${label}</span><span>№ ${section.ids[0]}–${section.ids.at(-1)}</span></span>
+              <strong>${escape(section.name)}</strong>
+              <span class="section-card-foot">${best === undefined ? questionCount(section.ids.length) : `Лучший результат · ${best}/${section.ids.length}`}
+                <span aria-hidden="true">›</span>
+              </span>
+            </button>`;
+          }).join('')}
+        </div>
+      </section>
+      <section class="dashboard-section" aria-label="Повторение">
+        ${blockTitle('Повторение', '')}
+        <div class="section-grid tools-grid">
+          <button class="panel tool-card" data-action="start" data-set="mistakes" ${state.errors.length ? '' : 'disabled'}>
+            ${icon('↺')}<span><strong>Работа над ошибками</strong><small>${questionCount(state.errors.length)}</small></span>
+          </button>
+          <button class="panel tool-card" data-action="start" data-set="favorite" ${state.favorite.length ? '' : 'disabled'}>
+            ${icon('☆')}<span><strong>Избранное</strong><small>${questionCount(state.favorite.length)}</small></span>
+          </button>
+          <button class="panel tool-card" data-action="bank">
+            ${icon('⌕')}<span><strong>Поиск по банку</strong><small>${questionCount(questions.length)}</small></span>
+          </button>
+        </div>
+      </section>
+      <footer class="dashboard-footer"><span>${storageWorks ? 'Прогресс сохраняется в этом браузере' : 'Браузер ограничивает сохранение прогресса'}</span>
+        <div>
+          ${state.result ? '<button class="text-button" data-action="last-result">Последний результат</button>' : ''}
+          <button class="text-button" data-action="reset">Сбросить прогресс</button>
+        </div>
+      </footer>
+    </div>`;
+  }
+
+  function describeSet(set) {
+    if (set.startsWith('section-')) {
+      const section = sections[Number(set.slice(8))];
+      return { ids: section.ids, title: section.name, set };
+    }
+    if (set === 'mistakes') return { ids: [...state.errors], title: 'Работа над ошибками', set };
+    if (set === 'favorite') return { ids: [...state.favorite], title: 'Избранное', set };
+    return { ids: shuffle(questions.map(question => question.id)).slice(0, 40), title: 'Случайные вопросы', set };
+  }
+
+  function start(set, mode = state.mode) {
+    const selection = describeSet(set);
+    if (!selection.ids.length) return;
+    const launch = () => {
+      const started = Date.now();
+      state.attempt = {
+        ...selection, mode, started, deadline: mode === 'exam' ? started + examTime : null,
+        position: 0, answers: {}, hidden: {}, hints: 3,
+        order: Object.fromEntries(selection.ids.map(id => [
+          id, shuffle(questionById.get(id).options.map((_, index) => index)),
+        ])),
+      };
+      navigatorOpen = false;
+      save();
+      navigate('quiz');
+    };
+    if (state.attempt) {
+      confirmAction('Начать новую попытку?', 'Текущая попытка будет заменена. Избранное и результаты завершённых тестов сохранятся.', 'Начать заново', launch);
+      return;
+    }
+    launch();
+  }
+
+  function timerMarkup(attempt) {
+    return attempt.deadline
+      ? `<span id="exam-timer" class="timer" role="timer" aria-label="Осталось времени">${clockText(attempt.deadline - Date.now(), Math.ceil)}</span>`
+      : '';
+  }
+
+  function questionNavigator(attempt) {
+    const answered = Object.keys(attempt.answers).length;
+    return `<details class="panel navigator" ${navigatorOpen ? 'open' : ''}>
+      <summary><span>Все вопросы</span><small>${answered} / ${attempt.ids.length}</small></summary>
+      <div class="question-grid">
+        ${attempt.ids.map((id, index) => {
+          const selected = hasAnswer(attempt, id);
+          const status = selected ? 'filled' : '';
+          return `<button class="number-button ${status}" data-action="jump" data-pos="${index}"
+                          aria-label="Вопрос ${index + 1}${selected ? ', есть ответ' : ''}"
+                          ${index === attempt.position ? 'aria-current="step"' : ''}>${index + 1}</button>`;
+        }).join('')}
+      </div>
+    </details>`;
+  }
+
+  function renderQuiz() {
+    const attempt = state.attempt;
+    const id = attempt.ids[attempt.position];
+    const question = questionById.get(id);
+    const selected = attempt.answers[id];
+    const answered = hasAnswer(attempt, id);
+    const practice = attempt.mode === 'practice';
+    const reveal = practice && answered;
+    const right = selected === question.correct;
+    const favorite = state.favorite.includes(id);
+    const usedHint = Object.hasOwn(attempt.hidden, id);
+    const onLast = attempt.position === attempt.ids.length - 1;
+
+    return `<div class="shell quiz-shell">
+      <div class="quiz-columns">
+        <div class="quiz-main">
+          <div class="quiz-top">
+            <button class="button subtle" data-action="home">К разделам</button>
+            <span class="mode-label">${displayMode(attempt.mode)}</span>
+            ${timerMarkup(attempt)}
+          </div>
+          <div class="quiz-progress">
+            <div><strong>${escape(attempt.title)}</strong><span>${attempt.position + 1} / ${attempt.ids.length}</span></div>
+            ${bar(percent(Object.keys(attempt.answers).length, attempt.ids.length), 'Доля отвеченных вопросов')}
+          </div>
+          <article class="panel question-card">
+            <div class="question-meta">
+              <span>Вопрос №${id}</span>
+              <div>
+                ${practice ? `<button class="button hint-button" data-action="hint"
+                  ${(attempt.hints === 0 || answered || usedHint || question.options.length < 4) ? 'disabled' : ''}
+                  aria-label="Подсказка 50 на 50. Осталось: ${attempt.hints}">50/50 <span>${attempt.hints}</span></button>` : ''}
+                <button class="icon-button star ${favorite ? 'starred' : ''}" data-action="favorite" data-id="${id}"
+                  aria-pressed="${favorite}" aria-label="Избранное">${favorite ? '★' : '☆'}</button>
+              </div>
+            </div>
+            <h1 id="view-title">${formatText(question.prompt)}</h1>
+            <div class="options" role="group" aria-label="Варианты ответа">
+              ${attempt.order[id].map((option, index) => {
+                const removed = attempt.hidden[id]?.includes(option);
+                const isSelected = selected === option;
+                const isCorrect = reveal && option === question.correct;
+                const incorrect = reveal && isSelected && !right;
+                const status = isCorrect ? 'correct' : incorrect ? 'incorrect' : isSelected ? 'selected' : '';
+                const indicator = isCorrect ? '✓' : incorrect ? '×' : isSelected ? '●' : '';
+                return `<button class="option ${status}" data-action="answer" data-option="${option}" data-key="${index + 1}"
+                          aria-pressed="${isSelected}" ${reveal ? 'aria-disabled="true"' : ''} ${removed ? 'hidden' : ''}>
+                  <span class="letter" aria-hidden="true">${letters[index] || index + 1}</span>
+                  <span>${formatText(question.options[option])}${isCorrect ? '<span class="sr-only"> — верный ответ</span>' : incorrect ? '<span class="sr-only"> — неверный ответ</span>' : ''}</span>
+                  <span class="option-mark" aria-hidden="true">${indicator}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            ${reveal ? `<div class="feedback ${right ? 'positive' : 'negative'}" tabindex="-1" id="feedback" role="status">
+              <strong>${right ? 'Верно!' : 'Неверно'}</strong>
+              ${right ? '' : `<span>Правильный ответ — ${formatText(question.options[question.correct])}</span>`}
+              ${question.note ? `<span class="answer-note">${escape(question.note)}</span>` : ''}
+              </div>` : ''}
+          </article>
+          <div class="quiz-controls">
+            <button class="button secondary" data-action="step" data-step="-1" ${attempt.position === 0 ? 'disabled' : ''}>Назад</button>
+            ${!onLast ? '<button class="text-button finish-secondary" data-action="finish">Завершить</button>' : ''}
+            <button class="button primary" data-action="${onLast ? 'finish' : 'step'}" data-step="1">${onLast ? 'Завершить' : 'Далее'}</button>
+          </div>
+        </div>
+        <aside class="quiz-aside" aria-label="Навигация по попытке">
+          ${questionNavigator(attempt)}
+          <p class="shortcut">1–5 — выбор ответа<br>← / → — перейти к вопросу</p>
+          ${!storageWorks ? '<p class="muted">Браузер ограничивает сохранение попытки.</p>' : ''}
+        </aside>
+      </div>
+    </div>`;
+  }
+
+  function checkTimer() {
+    const attempt = state.attempt;
+    if (!attempt?.deadline) return;
+    const remaining = attempt.deadline - Date.now();
+    if (remaining <= 0) {
+      finishAttempt(view === 'quiz', true);
+      return;
+    }
+    const timer = document.getElementById('exam-timer');
+    if (timer) {
+      timer.textContent = clockText(remaining, Math.ceil);
+      timer.classList.toggle('urgent', remaining <= 60_000);
+    }
+  }
+
+  function requestFinish() {
+    const attempt = state.attempt;
+    const missing = attempt.ids.length - Object.keys(attempt.answers).length;
+    if (missing) {
+      const noun = questionCount(missing);
+      confirmAction('Завершить попытку?', `Без ответа — ${noun}. Они будут показаны в результатах отдельно.`,
+        'Завершить', () => finishAttempt(true));
+    } else {
+      finishAttempt(true);
+    }
+  }
+
+  function finishAttempt(show, expired = false) {
+    const attempt = state.attempt;
+    if (!attempt) return;
+    if (dialog.open) dialog.close('cancel');
+
+    const items = attempt.ids.map(id => {
+      const chosen = attempt.answers[id];
+      const status = chosen === undefined ? 'skipped' : chosen === questionById.get(id).correct ? 'correct' : 'wrong';
+      return { id, chosen, status };
+    });
+    const right = items.filter(item => item.status === 'correct').map(item => item.id);
+    const wrong = items.filter(item => item.status === 'wrong').map(item => item.id);
+    state.mastered = [...new Set([...state.mastered, ...right])];
+    const corrected = new Set(right);
+    state.errors = [...new Set([...state.errors.filter(id => !corrected.has(id)), ...wrong])].sort((a, b) => a - b);
+    if (attempt.set.startsWith('section-')) {
+      state.best = { ...state.best, [attempt.set]: Math.max(state.best[attempt.set] || 0, right.length) };
+    }
+
+    state.result = {
+      items, expired, title: attempt.title, mode: attempt.mode, set: attempt.set,
+      duration: Math.max(0, Math.min(Date.now(), attempt.deadline || Infinity) - attempt.started),
+    };
+    state.attempt = null;
+    filter = 'all';
+    save();
+    if (show) navigate('results');
+    else if (view === 'home') render();
+  }
+
+  function resultItems() {
+    const labels = { correct: 'Верно', wrong: 'Ошибка', skipped: 'Пропущен' };
+    const items = state.result.items.filter(item => filter === 'all' || item.status === filter);
+    if (!items.length) return '<p class="panel empty">В этой категории нет вопросов.</p>';
+    return items.map(item => {
+      const question = questionById.get(item.id);
+      return `<article class="panel review-item">
+        <div class="review-meta"><span>Вопрос №${item.id}</span><span class="status ${item.status}">${labels[item.status]}</span></div>
+        <h3>${formatText(question.prompt)}</h3>
+        <p><b>Твой ответ</b> ${item.chosen === undefined ? 'Пропущен' : formatText(question.options[item.chosen])}</p>
+        <p><b>Правильный ответ</b> ${formatText(question.options[question.correct])}</p>
+        ${question.note ? `<p class="answer-note">${escape(question.note)}</p>` : ''}
+      </article>`;
+    }).join('');
+  }
+
+  function renderResults() {
+    const result = state.result;
+    const counters = { correct: 0, wrong: 0, skipped: 0 };
+    for (const item of result.items) counters[item.status]++;
+    const score = percent(counters.correct, result.items.length);
+    return `<div class="shell review-shell">
+      <button class="button subtle back-button" data-action="home">К разделам</button>
+      <section class="panel result-summary">
+        <div><p class="eyebrow">${displayMode(result.mode)} · ${escape(result.title)}</p>
+          <h1 id="view-title">Результат</h1>
+          <p>${result.expired ? 'Время вышло · ' : ''}Время ${clockText(result.duration)}</p>
+        </div>
+        <div class="score"><strong>${score}%</strong><span>${counters.correct} из ${result.items.length}</span></div>
+      </section>
+      <div class="result-counts">
+        ${[['correct', 'Верно'], ['wrong', 'Ошибки'], ['skipped', 'Пропущено']].map(([status, label]) =>
+          `<div class="panel"><strong class="status ${status}">${counters[status]}</strong><span>${label}</span></div>`).join('')}
+      </div>
+      <div class="inline-actions">
+        <button class="button primary" data-action="start" data-set="mistakes" data-mode="practice" ${state.errors.length ? '' : 'disabled'}>Работа над ошибками</button>
+        <button class="button secondary" data-action="start" data-set="${result.set}" data-mode="${result.mode}"
+          ${(result.set === 'mistakes' && !state.errors.length) || (result.set === 'favorite' && !state.favorite.length) ? 'disabled' : ''}>Пройти ещё раз</button>
+      </div>
+      <section class="dashboard-section">
+        ${blockTitle('Разбор ответов', '')}
+        <div class="filters" role="group" aria-label="Фильтр результатов">
+          ${[['all', 'Все'], ['wrong', 'Ошибки'], ['skipped', 'Пропущенные'], ['correct', 'Верные']].map(([value, label]) =>
+            `<button class="button filter" data-action="filter" data-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}
+        </div>
+        <div class="review-list" id="review-list">${resultItems()}</div>
+      </section>
+    </div>`;
+  }
+
+  function renderBank() {
+    return `<div class="shell review-shell">
+      <button class="button subtle back-button" data-action="home">К разделам</button>
+      <div class="page-heading">
+        <h1 id="view-title">Банк вопросов</h1>
+        <p>${questionCount(questions.length)} с правильными ответами</p>
+      </div>
+      <div class="panel bank-controls">
+        <label class="sr-only" for="search">Поиск по номеру, вопросу или ответу</label>
+        <input id="search" type="search" value="${escape(bankQuery)}" placeholder="Номер, вопрос или ответ" autocomplete="off">
+        <button class="button filter" data-action="bank-favorites" aria-pressed="${bankFavorites}">Только избранные</button>
+      </div>
+      <div id="bank-results"></div>
+    </div>`;
+  }
+
+  function searchKey(value) {
+    return value.toLocaleLowerCase('ru').replace(/ё/g, 'е').trim().replace(/\s+/g, ' ');
+  }
+
+  function updateBank() {
+    const query = searchKey(bankQuery).replace(/^№\s*/, '');
+    const matched = questions.filter(question => {
+      if (bankFavorites && !state.favorite.includes(question.id)) return false;
+      if (/^\d+$/.test(query)) return question.id === Number(query);
+      return !query || searchKey(`${question.prompt} ${question.options[question.correct]}`).includes(query);
+    });
+    const pageSize = 20;
+    const totalPages = Math.ceil(matched.length / pageSize);
+    bankPage = Math.min(bankPage, Math.max(0, totalPages - 1));
+    const visible = matched.slice(bankPage * pageSize, (bankPage + 1) * pageSize);
+    document.getElementById('bank-results').innerHTML = `<p class="muted bank-count" role="status">Найдено: ${questionCount(matched.length)}</p>
+      <div class="review-list">
+        ${visible.map(question => {
+          const favorite = state.favorite.includes(question.id);
+          return `<article class="panel review-item">
+            <div class="review-meta"><span>Вопрос №${question.id}</span>
+              <button class="icon-button star ${favorite ? 'starred' : ''}" data-action="favorite" data-id="${question.id}"
+                aria-label="Избранное, вопрос №${question.id}" aria-pressed="${favorite}">${favorite ? '★' : '☆'}</button></div>
+            <h3>${formatText(question.prompt)}</h3>
+            <p><b>Правильный ответ</b> ${formatText(question.options[question.correct])}</p>
+            ${question.note ? `<p class="answer-note">${escape(question.note)}</p>` : ''}
+          </article>`;
+        }).join('') || '<p class="panel empty">Вопросы не найдены.</p>'}
+      </div>
+      ${totalPages > 1 ? `<nav class="pagination" aria-label="Страницы банка">
+        <button class="button secondary" data-action="bank-page" data-step="-1" ${bankPage === 0 ? 'disabled' : ''}>Назад</button>
+        <span>${bankPage + 1} / ${totalPages}</span>
+        <button class="button secondary" data-action="bank-page" data-step="1" ${bankPage === totalPages - 1 ? 'disabled' : ''}>Далее</button>
+      </nav>` : ''}`;
+  }
+
+  function render() {
+    if (view === 'quiz' && !state.attempt) view = 'home';
+    if (view === 'results' && !state.result) view = 'home';
+    const screens = { home: renderHome, quiz: renderQuiz, results: renderResults, bank: renderBank };
+    app.innerHTML = screens[view]();
+    if (view === 'bank') updateBank();
+    document.querySelector('.top-bank').setAttribute('aria-pressed', view === 'bank');
+  }
+
+  function navigate(nextView) {
+    view = nextView;
+    render();
+    const heading = document.getElementById('view-title');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function switchQuestion(position) {
+    const attempt = state.attempt;
+    if (position < 0 || position >= attempt.ids.length) return;
+    navigatorOpen = document.querySelector('.navigator').open;
+    attempt.position = position;
+    save();
+    navigate('quiz');
+  }
+
+  function answer(option) {
+    const attempt = state.attempt;
+    if (attempt.deadline && Date.now() >= attempt.deadline) {
+      finishAttempt(true, true);
+      return;
+    }
+    const id = attempt.ids[attempt.position];
+    if (attempt.hidden[id]?.includes(option) || (attempt.mode === 'practice' && hasAnswer(attempt, id))) return;
+    navigatorOpen = document.querySelector('.navigator').open;
+    attempt.answers[id] = option;
+    save();
+    render();
+    const target = document.getElementById('feedback') || app.querySelector(`[data-option="${option}"]`);
+    target.focus({ preventScroll: true });
+  }
+
+  function useHint() {
+    const attempt = state.attempt;
+    const id = attempt.ids[attempt.position];
+    const question = questionById.get(id);
+    if (attempt.mode !== 'practice' || !attempt.hints || hasAnswer(attempt, id) || attempt.hidden[id]) return;
+    const distractors = attempt.order[id].filter(option => option !== question.correct);
+    const keep = shuffle(distractors).slice(0, 1);
+    navigatorOpen = document.querySelector('.navigator').open;
+    attempt.hidden[id] = distractors.filter(option => !keep.includes(option));
+    attempt.hints--;
+    save();
+    render();
+    app.querySelector('.option:not([hidden])').focus({ preventScroll: true });
+  }
+
+  function toggleFavorite(id, button) {
+    state.favorite = setRow(state.favorite, id, !state.favorite.includes(id));
+    save();
+    const marked = state.favorite.includes(id);
+    if (view === 'bank' && bankFavorites) {
+      updateBank();
+      document.getElementById('search').focus();
+      return;
+    }
+    button.textContent = marked ? '★' : '☆';
+    button.classList.toggle('starred', marked);
+    button.setAttribute('aria-pressed', marked);
+  }
+
+  function confirmAction(title, detail, accept, action) {
+    document.getElementById('dialog-title').textContent = title;
+    document.getElementById('dialog-text').textContent = detail;
+    document.getElementById('dialog-confirm').textContent = accept;
+    dialogAction = action;
+    dialog.returnValue = 'cancel';
+    dialog.showModal();
+  }
+
+  dialog.addEventListener('close', () => {
+    const action = dialogAction;
+    dialogAction = null;
+    if (dialog.returnValue === 'confirm' && action) action();
+  });
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+    const data = button.dataset;
+    switch (data.action) {
+      case 'home': navigate('home'); break;
+      case 'bank': navigate('bank'); break;
+      case 'theme':
+        state.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        save();
+        break;
+      case 'mode':
+        state.mode = data.mode;
+        save();
+        render();
+        app.querySelector(`[data-mode="${data.mode}"]`).focus({ preventScroll: true });
+        break;
+      case 'start': start(data.set, data.mode || state.mode); break;
+      case 'resume':
+        view = 'quiz';
+        checkTimer();
+        if (state.attempt) navigate('quiz');
+        break;
+      case 'step': switchQuestion(state.attempt.position + Number(data.step)); break;
+      case 'jump': switchQuestion(Number(data.pos)); break;
+      case 'answer': answer(Number(data.option)); break;
+      case 'favorite': toggleFavorite(Number(data.id), button); break;
+      case 'hint': useHint(); break;
+      case 'finish': requestFinish(); break;
+      case 'filter':
+        filter = data.filter;
+        for (const item of app.querySelectorAll('[data-filter]')) item.setAttribute('aria-pressed', item === button);
+        document.getElementById('review-list').innerHTML = resultItems();
+        break;
+      case 'last-result': filter = 'all'; navigate('results'); break;
+      case 'bank-favorites':
+        bankFavorites = !bankFavorites;
+        button.setAttribute('aria-pressed', bankFavorites);
+        bankPage = 0;
+        updateBank();
+        break;
+      case 'bank-page':
+        bankPage += Number(data.step);
+        updateBank();
+        document.getElementById('search').focus({ preventScroll: true });
+        document.querySelector('.bank-controls').scrollIntoView({ block: 'start' });
+        break;
+      case 'reset':
+        confirmAction('Сбросить прогресс?', 'Попытка, результаты, ошибки и избранное будут удалены из этого браузера.', 'Сбросить', () => {
+          state = { ...freshState, theme: state.theme, mode: state.mode };
+          save();
+          navigate('home');
+        });
+        break;
+    }
+  });
+
+  app.addEventListener('input', event => {
+    if (event.target.id === 'search') {
+      bankQuery = event.target.value;
+      bankPage = 0;
+      updateBank();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (view !== 'quiz' || dialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.matches('input, textarea, select, summary, [contenteditable]')) return;
+    if (!event.shiftKey && /^[1-5]$/.test(event.key)) {
+      app.querySelector(`[data-key="${event.key}"]:not([hidden])`)?.click();
+      return;
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const shift = event.key === 'ArrowLeft' ? -1 : 1;
+      switchQuestion(state.attempt.position + shift);
+    }
+  });
+
+  app.addEventListener('toggle', event => {
+    if (event.target.matches('.navigator')) navigatorOpen = event.target.open;
+  }, true);
+
+  themePreference.addEventListener('change', applyTheme);
+  applyTheme();
+  save();
+  checkTimer();
+  render();
+  window.setInterval(checkTimer, 500);
+  document.addEventListener('visibilitychange', checkTimer);
+})();
+</script>
+</body>
+</html>
